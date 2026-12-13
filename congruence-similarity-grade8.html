@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Congruence &amp; Similarity · Grade 8 Cambridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#1e1b4b; --bg2:#312e81; --bg3:#4338ca;
+  --card:#ffffff; --ink:#1e293b; --muted:#64748b; --line:#e2e8f0;
+  --accent:#0284c7; --accent-soft:#e0f2fe;
+  --amber:#d97706; --amber-soft:#fef3c7;
+  --violet:#7c3aed; --violet-soft:#ede9fe;
+  --good:#16a34a; --good-soft:#f0fdf4;
+  --bad:#dc2626; --bad-soft:#fef2f2;
+  --radius:22px;
+  --shadow:0 18px 50px rgba(2,6,23,.45);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  margin:0; font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%);
+  color:#fff; overflow:hidden;
+}
+body::before,body::after{
+  content:''; position:fixed; border-radius:50%; filter:blur(70px); opacity:.35; pointer-events:none; z-index:0;
+}
+body::before{width:44vmax;height:44vmax;left:-12vmax;top:-14vmax;background:#0ea5e9;}
+body::after{width:40vmax;height:40vmax;right:-12vmax;bottom:-16vmax;background:#f59e0b;}
+
+#app{height:100dvh;display:flex;flex-direction:column;position:relative;z-index:1;}
+
+/* ---------- top bar ---------- */
+.top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px clamp(12px,3vw,26px);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:clamp(.8rem,2vw,.95rem);letter-spacing:.2px;min-width:0;}
+.brand .logo{
+  width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#f59e0b,#ef4444);font-size:1rem;color:#fff;box-shadow:0 4px 14px rgba(239,68,68,.4);
+}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto;}
+.chip{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+  padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:600;white-space:nowrap;
+}
+.lang-btn{
+  border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;
+  padding:6px 14px;border-radius:999px;font-weight:700;font-size:.8rem;cursor:pointer;font-family:inherit;transition:.2s;
+}
+.lang-btn:hover{background:rgba(255,255,255,.28);}
+.icon-btn{
+  border:none;background:rgba(255,255,255,.12);color:#fff;width:36px;height:36px;border-radius:10px;
+  font-size:1.1rem;cursor:pointer;transition:.2s;line-height:1;
+}
+.icon-btn:hover{background:rgba(255,255,255,.28);}
+
+/* ---------- progress ---------- */
+#progress{height:5px;background:rgba(255,255,255,.15);margin:0 clamp(12px,3vw,26px);border-radius:99px;overflow:hidden;}
+#progress .bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#38bdf8,#f59e0b);transition:width .4s ease;}
+
+/* ---------- deck / slides ---------- */
+.deck{flex:1;position:relative;overflow:hidden;}
+.slide{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:clamp(10px,2.5vw,28px);opacity:0;transform:translateX(48px) scale(.98);
+  transition:opacity .45s ease,transform .45s ease;pointer-events:none;
+}
+.slide.active{opacity:1;transform:none;pointer-events:auto;}
+.slide.prev{transform:translateX(-48px) scale(.98);}
+.card{
+  background:var(--card);color:var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);
+  width:100%;max-width:1120px;max-height:100%;overflow-y:auto;overscroll-behavior:contain;
+  padding:clamp(18px,3.6vw,44px);
+}
+.card::-webkit-scrollbar{width:10px;}
+.card::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:99px;}
+
+/* ---------- typography ---------- */
+.kicker{
+  display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;
+  color:var(--accent);background:var(--accent-soft);padding:5px 12px;border-radius:999px;margin-bottom:12px;
+}
+h1.title{font-size:clamp(1.9rem,5.5vw,3.3rem);line-height:1.12;margin:.1em 0 .25em;font-weight:800;}
+h2.slide-title{font-size:clamp(1.4rem,3.6vw,2.1rem);margin:.1em 0 .35em;font-weight:800;letter-spacing:-.3px;}
+h3{font-size:clamp(1.05rem,2.4vw,1.25rem);margin:1.1em 0 .4em;}
+.subtitle{font-size:clamp(1rem,2.4vw,1.2rem);color:var(--muted);font-weight:500;}
+.lead{font-size:clamp(.98rem,2.2vw,1.08rem);line-height:1.65;color:#334155;}
+p.body{line-height:1.7;color:#334155;margin:.6em 0;font-size:clamp(.93rem,2vw,1rem);}
+.muted{color:var(--muted);}
+.small{font-size:.82rem;}
+.center{text-align:center;}
+.mt{margin-top:14px;} .mb{margin-bottom:14px;}
+
+/* ---------- grids & boxes ---------- */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.box{
+  border-radius:16px;padding:14px 16px;border:1.5px solid var(--line);background:#f8fafc;
+}
+.box h4{margin:.1em 0 .35em;font-size:.95rem;}
+.box p{margin:.25em 0;font-size:.9rem;line-height:1.6;color:#475569;}
+.box-accent{border-color:#bae6fd;background:var(--accent-soft);}
+.box-warn{border-color:#fde68a;background:var(--amber-soft);}
+.box-good{border-color:#bbf7d0;background:var(--good-soft);}
+.box-violet{border-color:#ddd6fe;background:var(--violet-soft);}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);color:var(--accent);
+  font-weight:700;font-size:.8rem;padding:4px 12px;border-radius:999px;
+}
+.badge{
+  display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:8px;
+  background:var(--ink);color:#fff;font-weight:700;font-size:.8rem;
+}
+
+/* ---------- figures ---------- */
+.figrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch;}
+.figcard{
+  border:1.5px solid var(--line);border-radius:16px;padding:10px 12px 8px;background:#fff;
+  display:flex;flex-direction:column;gap:2px;min-width:0;
+}
+.figcard .figname{font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:8px;}
+.figcard .figdata{font-size:.78rem;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+.figcard svg{width:100%;height:auto;display:block;max-height:260px;}
+.figcap{font-size:.78rem;color:var(--muted);text-align:center;padding-bottom:2px;}
+
+/* ---------- exercise 1 (conditions checklist) ---------- */
+.q-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+.q-num{font-weight:800;font-size:1.05rem;}
+.cond-instr{font-size:.9rem;color:#475569;margin:4px 0 10px;line-height:1.55;}
+.cond-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px;}
+.cond{
+  display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;
+  padding:10px 12px;cursor:pointer;transition:.18s;background:#fff;user-select:none;
+}
+.cond input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex:0 0 18px;cursor:pointer;}
+.cond .cond-txt{font-size:.86rem;line-height:1.4;font-weight:600;color:#334155;}
+.cond:hover{border-color:#94a3b8;}
+.cond.on{border-color:var(--accent);background:var(--accent-soft);}
+.cond.lock-ok{border-color:var(--good);background:var(--good-soft);}
+.cond.lock-bad{border-color:var(--bad);background:var(--bad-soft);}
+.cond.locked{cursor:default;opacity:.95;}
+.verdict{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 12px;}
+.vbtn{
+  border:2px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;font-weight:700;
+  font-size:.95rem;padding:11px 22px;border-radius:999px;cursor:pointer;transition:.18s;
+}
+.vbtn:hover{border-color:#94a3b8;}
+.vbtn.sel-yes{border-color:var(--good);background:var(--good-soft);color:var(--good);}
+.vbtn.sel-no{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);}
+.vbtn.v-yes.vright{border-color:var(--good);background:var(--good);color:#fff;}
+.vbtn.v-no.vright{border-color:var(--bad);background:var(--bad);color:#fff;}
+.vbtn.v-yes.vwrong{border-color:var(--good);background:var(--good-soft);color:var(--good);opacity:.75;}
+.vbtn.v-no.vwrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);opacity:.75;}
+.vbtn:disabled{cursor:default;}
+.checkbtn{
+  border:none;background:var(--ink);color:#fff;font-family:inherit;font-weight:700;font-size:.9rem;
+  padding:11px 24px;border-radius:999px;cursor:pointer;transition:.2s;
+}
+.checkbtn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 20px rgba(30,41,59,.35);}
+.checkbtn:disabled{opacity:.45;cursor:not-allowed;}
+.fb{border-radius:14px;padding:13px 16px;border-left:6px solid var(--line);margin-top:10px;display:none;}
+.fb.show{display:block;animation:pop .3s ease;}
+.fb.good{background:var(--good-soft);border-color:var(--good);}
+.fb.bad{background:var(--bad-soft);border-color:var(--bad);}
+.fb .fb-title{font-weight:800;font-size:.95rem;margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.fb p{margin:.3em 0;font-size:.88rem;line-height:1.6;color:#334155;}
+@keyframes pop{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.qnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap;}
+.qdots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;flex:1;min-width:200px;}
+.qd{
+  width:27px;height:27px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--muted);
+  font-size:.7rem;font-weight:700;cursor:pointer;font-family:inherit;padding:0;transition:.15s;
+}
+.qd:hover{border-color:#94a3b8;}
+.qd.cur{background:var(--ink);color:#fff;border-color:var(--ink);}
+.qd.ok{background:var(--good-soft);border-color:var(--good);color:var(--good);}
+.qd.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);}
+
+/* ---------- exercise 2 (pick congruent) ---------- */
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;}
+.opt{
+  border:2px solid var(--line);border-radius:16px;padding:10px 12px;cursor:pointer;transition:.18s;
+  background:#fff;display:flex;flex-direction:column;gap:4px;position:relative;
+}
+.opt:hover{border-color:#94a3b8;transform:translateY(-2px);}
+.opt .opt-letter{
+  position:absolute;top:-10px;left:12px;width:26px;height:26px;border-radius:8px;background:var(--ink);
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem;
+}
+.opt.correct{border-color:var(--good);background:var(--good-soft);}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);}
+.opt .opt-note{font-size:.8rem;line-height:1.45;color:#475569;display:none;}
+.opt.revealed .opt-note{display:block;}
+
+/* ---------- HOTS cards ---------- */
+.hots-card{
+  border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px;background:#fff;
+  page-break-inside:avoid;
+}
+.hots-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
+.hots-tag{
+  background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-weight:800;font-size:.7rem;
+  padding:4px 10px;border-radius:999px;letter-spacing:1px;
+}
+.reveal-btn{
+  border:1.5px solid var(--violet);color:var(--violet);background:#fff;font-family:inherit;font-weight:700;
+  font-size:.8rem;padding:7px 16px;border-radius:999px;cursor:pointer;transition:.2s;margin-top:8px;
+}
+.reveal-btn:hover{background:var(--violet-soft);}
+.reason{display:none;margin-top:10px;border-top:1.5px dashed var(--line);padding-top:10px;}
+.reason.show{display:block;animation:pop .3s ease;}
+.reason p{margin:.35em 0;font-size:.9rem;line-height:1.65;color:#334155;}
+.verdict-line{font-weight:800;font-size:1rem;margin-top:6px;}
+.verdict-line.yes{color:var(--good);} .verdict-line.no{color:var(--bad);}
+
+/* ---------- apperception ---------- */
+.aper-card{
+  border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;cursor:pointer;
+  transition:.2s;
+}
+.aper-card:hover{border-color:var(--accent);}
+.aper-q{font-weight:700;font-size:.92rem;line-height:1.45;}
+.aper-ans{
+  display:none;margin-top:10px;border-top:1.5px dashed var(--line);padding-top:10px;
+  font-size:.88rem;line-height:1.6;color:#334155;
+}
+.aper-ans.show{display:block;animation:pop .3s ease;}
+.aper-emoji{font-size:1.9rem;line-height:1;}
+
+/* ---------- objectives ---------- */
+.obj-list{display:flex;flex-direction:column;gap:10px;margin-top:8px;}
+.obj{
+  display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;
+  padding:11px 14px;background:#f8fafc;
+}
+.obj .badge{background:var(--accent);flex:0 0 auto;margin-top:1px;}
+.obj p{margin:0;font-size:.92rem;line-height:1.55;color:#334155;}
+
+/* ---------- triangle criteria ---------- */
+.crit-card{border:1.5px solid var(--line);border-radius:16px;padding:12px 12px 10px;background:#fff;text-align:center;}
+.crit-card h4{margin:.2em 0 .1em;font-size:1rem;letter-spacing:.5px;}
+.crit-card p{margin:.2em 0;font-size:.8rem;color:#475569;line-height:1.5;}
+.crit-card svg{width:100%;max-width:190px;height:auto;}
+.crit-tag{display:inline-block;background:var(--violet-soft);color:var(--violet);font-weight:800;font-size:.72rem;padding:3px 10px;border-radius:999px;margin-bottom:6px;}
+
+/* ---------- similarity demo ---------- */
+.demo-stage{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:10px;}
+.demo-stage svg{max-width:100%;}
+.slider-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:8px;}
+input[type=range]{width:min(320px,80vw);accent-color:var(--accent);cursor:pointer;}
+.demo-val{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--accent);font-size:1rem;}
+
+/* ---------- comparison table ---------- */
+.tbl-wrap{overflow-x:auto;border:1.5px solid var(--line);border-radius:16px;}
+table.cmp{width:100%;border-collapse:collapse;min-width:520px;background:#fff;}
+table.cmp th,table.cmp td{padding:10px 14px;text-align:left;font-size:.88rem;border-bottom:1px solid var(--line);}
+table.cmp th{background:#f1f5f9;font-weight:700;}
+table.cmp tr:last-child td{border-bottom:none;}
+table.cmp td:first-child{font-weight:700;color:var(--ink);}
+
+/* ---------- reflection ---------- */
+.rate-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;background:#f8fafc;}
+.rate-row p{margin:0;font-size:.9rem;font-weight:600;color:#334155;flex:1;min-width:220px;}
+.stars{display:flex;gap:4px;}
+.star{
+  width:34px;height:34px;border:none;background:none;font-size:1.5rem;cursor:pointer;color:#cbd5e1;
+  transition:.15s;line-height:1;padding:0;
+}
+.star.on{color:#f59e0b;transform:scale(1.12);}
+.r-input,textarea.r-input{
+  width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-family:inherit;
+  font-size:.9rem;color:var(--ink);background:#fff;resize:vertical;
+}
+.r-input:focus{outline:2px solid var(--accent);border-color:var(--accent);}
+.dl-btn{
+  border:1.5px solid var(--accent);color:var(--accent);background:#fff;font-family:inherit;font-weight:700;
+  font-size:.85rem;padding:9px 18px;border-radius:999px;cursor:pointer;transition:.2s;
+}
+.dl-btn:hover{background:var(--accent-soft);}
+
+/* ---------- cover ---------- */
+.cover-card{
+  background:linear-gradient(140deg,#0f172a 0%,#1e1b4b 55%,#312e81 100%);
+  color:#fff;text-align:center;position:relative;overflow:hidden;
+}
+.cover-card .kicker{background:rgba(255,255,255,.14);color:#fbbf24;}
+.cover-card .subtitle{color:#c7d2fe;}
+.cover-shapes{position:absolute;inset:0;pointer-events:none;opacity:.5;}
+.cover-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.start-btn{
+  margin-top:22px;border:none;font-family:inherit;font-weight:800;font-size:1rem;color:#1e293b;
+  background:linear-gradient(90deg,#fbbf24,#f59e0b);padding:14px 38px;border-radius:999px;cursor:pointer;
+  box-shadow:0 10px 30px rgba(245,158,11,.45);transition:.2s;letter-spacing:.3px;
+}
+.start-btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(245,158,11,.6);}
+.cover-meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;}
+.cover-meta .chip{font-size:.75rem;}
+
+/* ---------- menu overlay ---------- */
+.menu{
+  position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);z-index:50;
+  display:none;align-items:stretch;justify-content:flex-end;
+}
+.menu.open{display:flex;}
+.menu-panel{
+  width:min(360px,88vw);background:#fff;color:var(--ink);height:100%;overflow-y:auto;
+  padding:20px 16px;box-shadow:-12px 0 40px rgba(0,0,0,.35);animation:slidein .28s ease;
+}
+@keyframes slidein{from{transform:translateX(40px);opacity:.4;}to{transform:none;opacity:1;}}
+.menu-panel h3{margin:.2em 0 14px;font-size:1.05rem;}
+.menu-item{
+  display:flex;gap:10px;align-items:center;width:100%;border:none;background:none;font-family:inherit;
+  text-align:left;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:.88rem;font-weight:600;
+  color:#334155;transition:.15s;line-height:1.35;
+}
+.menu-item:hover{background:#f1f5f9;}
+.menu-item.active{background:var(--accent-soft);color:var(--accent);}
+.menu-item .menu-num{
+  width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:#f1f5f9;display:grid;place-items:center;
+  font-size:.72rem;font-weight:800;color:var(--muted);
+}
+.menu-item.active .menu-num{background:var(--accent);color:#fff;}
+.menu-close{float:right;border:none;background:#f1f5f9;width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:1rem;}
+
+/* ---------- footer nav ---------- */
+.foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px clamp(12px,3vw,26px) 12px;
+}
+.foot .counter{font-size:.82rem;font-weight:600;opacity:.85;white-space:nowrap;}
+.nav-btn{
+  border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-family:inherit;
+  font-weight:700;font-size:.85rem;padding:9px 20px;border-radius:999px;cursor:pointer;transition:.2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.nav-btn:hover:not(:disabled){background:rgba(255,255,255,.28);}
+.nav-btn:disabled{opacity:.35;cursor:not-allowed;}
+.nav-btn.primary{background:linear-gradient(90deg,#38bdf8,#0ea5e9);border-color:transparent;}
+
+/* ---------- responsive ---------- */
+@media (max-width:860px){
+  .grid-3,.grid-4{grid-template-columns:1fr 1fr;}
+  .crit-grid{grid-template-columns:repeat(2,1fr)!important;}
+}
+@media (max-width:640px){
+  .grid-2,.grid-3,.grid-4,.figrow,.cond-list,.opt-grid{grid-template-columns:1fr;}
+  .crit-grid{grid-template-columns:1fr!important;}
+  .brand span{display:none;}
+  .foot .nav-btn{padding:8px 14px;font-size:.8rem;}
+  .card{padding:18px 16px;}
+  .cover-card .cover-shapes svg{width:70%;}
+}
+.hidden{display:none!important;}
+svg text{font-family:'Poppins',system-ui,sans-serif;}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <span class="logo">◈</span>
+      <span id="brandTxt">Grade 8 · Congruence &amp; Similarity</span>
+    </div>
+    <div class="top-actions">
+      <span class="chip" id="scoreChip">🏅 <span id="scoreTxt">0 / 24</span></span>
+      <button class="lang-btn" id="langBtn" aria-label="Switch language">EN</button>
+      <button class="icon-btn" id="menuBtn" aria-label="Open slide menu">☰</button>
+    </div>
+  </header>
+  <div id="progress"><div class="bar" id="bar"></div></div>
+  <main class="deck" id="deck" aria-live="polite"></main>
+  <footer class="foot">
+    <button class="nav-btn" id="prevBtn">← <span id="prevTxt">Back</span></button>
+    <div class="counter" id="counter">1 / 15</div>
+    <button class="nav-btn primary" id="nextBtn"><span id="nextTxt">Next</span> →</button>
+  </footer>
+</div>
+
+<div class="menu" id="menu">
+  <div class="menu-panel">
+    <button class="menu-close" id="menuClose" aria-label="Close menu">✕</button>
+    <h3 id="menuTitle">Slide List</h3>
+    <div id="menuList"></div>
+  </div>
+</div>
+
+<noscript><p style="padding:30px;text-align:center;">Please enable JavaScript to view this presentation.</p></noscript>
+<script>
+/* ============================================================
+   PART 3a — UI strings + static slide content (bilingual EN/ID)
+   ============================================================ */
+const LANG = { cur: 'en' };
+function T(o) { return (o && (o[LANG.cur] !== undefined ? o[LANG.cur] : o.en)) || ''; }
+
+const UI = {
+  brand: { en: 'Grade 8 · Congruence & Similarity', id: 'Kelas 8 · Kongruen & Kesebangunan' },
+  back: { en: 'Back', id: 'Kembali' },
+  next: { en: 'Next', id: 'Lanjut' },
+  menuTitle: { en: 'Slide List', id: 'Daftar Slide' },
+  langBtnEn: { en: '🇮🇩 ID', id: '🇬🇧 EN' },
+};
+
+const CONTENT = {
+
+  cover: {
+    kicker: { en: 'Cambridge Lower Secondary · Mathematics · Stage 8', id: 'Cambridge Lower Secondary · Matematika · Stage 8' },
+    title: { en: 'Congruence & Similarity', id: 'Kongruen & Kesebangunan' },
+    subtitle: {
+      en: 'Same shape, same size — and what happens when size changes.',
+      id: 'Bentuk sama, ukuran sama — dan apa yang terjadi saat ukuran berubah.'
+    },
+    chips: [
+      { en: '📐 Geometry Unit', id: '📐 Unit Geometri' },
+      { en: '⏱ 2 × 40 minutes', id: '⏱ 2 × 40 menit' },
+      { en: '🧠 HOTS + 24 interactive items', id: '🧠 HOTS + 24 soal interaktif' },
+    ],
+    start: { en: '▶  Start the Lesson', id: '▶  Mulai Pelajaran' },
+    hint: { en: 'Use ← → keys, swipe, or the menu ☰ · switch language anytime with the ID/EN button', id: 'Gunakan tombol ← →, geser layar, atau menu ☰ · ganti bahasa kapan saja lewat tombol ID/EN' },
+  },
+
+  objectives: {
+    kicker: { en: 'Learning Objectives', id: 'Tujuan Pembelajaran' },
+    title: { en: 'What will you be able to do today?', id: 'Apa yang akan Anda kuasai hari ini?' },
+    lead: {
+      en: 'By the end of this lesson you will be able to:',
+      id: 'Pada akhir pelajaran ini Anda akan mampu:'
+    },
+    items: [
+      { en: 'Explain what it means for two plane figures to be <b>congruent</b>, and use the symbol ≅ correctly.', id: 'Menjelaskan arti dua bangun datar <b>kongruen</b>, dan menggunakan simbol ≅ dengan benar.' },
+      { en: 'Check the <b>conditions of congruence</b>: corresponding sides, corresponding angles, area and perimeter.', id: 'Memeriksa <b>syarat kesebangunan-kongruenan</b>: sisi bersesuaian, sudut bersesuaian, luas, dan keliling.' },
+      { en: 'Prove two triangles congruent using the criteria <b>SSS, SAS, ASA, AAS and RHS</b>.', id: 'Membuktikan dua segitiga kongruen dengan kriteria <b>SSS, SAS, ASA, AAS, dan RHS</b>.' },
+      { en: 'Explain why <b>AAA</b>, <b>SSA</b>, and “equal area or perimeter” are <b>not</b> valid congruence tests.', id: 'Menjelaskan mengapa <b>AAA</b>, <b>SSA</b>, dan “luas atau keliling sama” <b>tidak</b> menjadi syarat kongruen yang sah.' },
+      { en: 'Decide whether real-life pairs of objects are congruent or merely <b>similar</b>, and find the <b>scale factor</b>.', id: 'Menentukan apakah dua benda di kehidupan nyata kongruen atau hanya <b>sebangun</b>, serta mencari <b>faktor skala</b>.' },
+      { en: 'Use congruence and similarity reasoning to solve <b>HOTS (Higher-Order Thinking) problems</b> with clear justification.', id: 'Menggunakan penalaran kongruen dan sebangun untuk memecahkan <b>soal HOTS</b> dengan alasan yang jelas.' },
+    ],
+    cambridge: {
+      en: '<b>Cambridge connection:</b> this lesson covers “Constructions, congruence and similarity” — identifying congruent plane figures, using triangle congruence criteria, and working with similar shapes and scale factors.',
+      id: '<b>Kaitan Cambridge:</b> pelajaran ini mencakup “Constructions, congruence and similarity” — mengidentifikasi bangun datar kongruen, memakai kriteria kongruen segitiga, dan bekerja dengan bangun sebangun serta faktor skala.'
+    },
+  },
+
+  apperception: {
+    kicker: { en: 'Apperception · Think First!', id: 'Apersepsi · Pikirkan Dulu!' },
+    title: { en: 'Which pairs are “exactly the same”?', id: 'Pasangan mana yang “benar-benar sama”?' },
+    lead: {
+      en: 'Tap each card, discuss with your seat partner for 30 seconds, then check the answer.',
+      id: 'Ketuk setiap kartu, diskusikan dengan teman sebangku selama 30 detik, lalu periksa jawabannya.'
+    },
+    cards: [
+      {
+        emoji: '🧩',
+        q: { en: 'Two floor tiles in your classroom.', id: 'Dua ubin lantai di kelas Anda.' },
+        a: { en: '<b>Congruent!</b> Same shape <i>and</i> same size — one tile can be placed exactly on top of the other with no gaps or overlaps sticking out.', id: '<b>Kongruen!</b> Bentuk <i>dan</i> ukuran sama — satu ubin dapat diletakkan tepat di atas ubin lainnya tanpa sisa.' },
+      },
+      {
+        emoji: '📱',
+        q: { en: 'A photo on your phone and the same photo printed A3 size.', id: 'Foto di ponsel dan foto yang sama dicetak ukuran A3.' },
+        a: { en: '<b>Similar, not congruent.</b> Every angle is identical and every length is multiplied by the same factor — the shape is preserved, the size is not.', id: '<b>Sebangun, bukan kongruen.</b> Semua sudut identik dan setiap panjang dikalikan faktor yang sama — bentuk dipertahankan, ukuran tidak.' },
+      },
+      {
+        emoji: '🍪',
+        q: { en: 'Two cookies stamped from the same dough with the same cutter.', id: 'Dua kue yang dicetak dari adonan yang sama dengan cetakan yang sama.' },
+        a: { en: '<b>Congruent!</b> The cutter guarantees exactly the same outline and size. (In real life, tiny baking differences appear — in mathematics we imagine perfect shapes.)', id: '<b>Kongruen!</b> Cetakan menjamin bentuk dan ukuran yang persis sama. (Di dunia nyata ada perbedaan kecil — dalam matematika kita bayangkan bentuk sempurna.)' },
+      },
+      {
+        emoji: '📄',
+        q: { en: 'A 2 cm × 6 cm card and a 3 cm × 4 cm card — both have area 12 cm². Are they “the same”?', id: 'Kartu 2 cm × 6 cm dan kartu 3 cm × 4 cm — keduanya luasnya 12 cm². Apakah “sama”?' },
+        a: { en: '<b>Not congruent!</b> Equal area does not mean equal shape: the sides 2 &amp; 6 cannot match the sides 3 &amp; 4. Proving this properly is exactly what today’s lesson is about.', id: '<b>Tidak kongruen!</b> Luas sama tidak berarti bentuk sama: sisi 2 &amp; 6 tidak mungkin cocok dengan sisi 3 &amp; 4. Membuktikannya dengan benar adalah inti pelajaran hari ini.' },
+      },
+    ],
+    keyq: {
+      en: '🔑 Key question to keep in mind: <b>what exactly makes two figures “the same”, and what only makes them “alike”?</b>',
+      id: '🔑 Pertanyaan kunci yang perlu diingat: <b>apa yang tepat membuat dua bangun “sama”, dan apa yang hanya membuatnya “mirip”?</b>'
+    },
+  },
+
+  definition: {
+    kicker: { en: 'Concept 1 · Definition', id: 'Konsep 1 · Definisi' },
+    title: { en: 'What does “congruent” mean?', id: 'Apa arti “kongruen”?' },
+    defbox: {
+      h: { en: '📖 Definition', id: '📖 Definisi' },
+      p1: {
+        en: 'Two plane figures are <b>congruent</b> if they have <b>exactly the same shape and the same size</b> — so one figure can be moved (translated, rotated, or reflected) to fit <b>exactly</b> on top of the other, matching point for point.',
+        id: 'Dua bangun datar disebut <b>kongruen</b> jika memiliki <b>bentuk dan ukuran yang persis sama</b> — sehingga salah satu bangun dapat digeser (ditranslasi, dirotasi, atau direfleksikan) untuk menutupi bangun lainnya <b>tepat</b>, titik demi titik.'
+      },
+      p2: {
+        en: 'We write&nbsp; △ABC ≅ △PQR &nbsp;and read it as “triangle ABC is congruent to triangle PQR”. The order of the letters tells the <b>correspondence</b>: A↔P, B↔Q, C↔R.',
+        id: 'Kita menulis&nbsp; △ABC ≅ △PQR &nbsp;dan membacanya “segitiga ABC kongruen dengan segitiga PQR”. Urutan huruf menunjukkan <b>korespondensi (pasangan bersesuaian)</b>: A↔P, B↔Q, C↔R.'
+      },
+    },
+    pairTitle: { en: 'Vocabulary: “corresponding” parts', id: 'Kosakata: bagian “bersesuaian”' },
+    pairP: {
+      en: 'When two figures are congruent, every part has a partner in the other figure: <b>corresponding sides</b> (sisi bersesuaian) are equal in length, and <b>corresponding angles</b> (sudut bersesuaian) are equal in size. Matching up the pairs correctly is the main skill of this unit.',
+      id: 'Saat dua bangun kongruen, setiap bagian punya pasangan di bangun lainnya: <b>sisi bersesuaian</b> sama panjang, dan <b>sudut bersesuaian</b> sama besar. Memasangkan bagian-bagian dengan tepat adalah keterampilan utama di unit ini.'
+    },
+    ignoreTitle: { en: '✅ Congruence IGNORES…', id: '✅ Kongruen TIDAK peduli pada…' },
+    ignoreItems: [
+      { en: 'Position (where the figure is placed)', id: 'Posisi (di mana bangun diletakkan)' },
+      { en: 'Rotation (which way it is turned)', id: 'Rotasi (arah putarannya)' },
+      { en: 'Reflection (whether it is flipped/mirrored)', id: 'Refleksi (apakah dicerminkan)' },
+    ],
+    keepTitle: { en: '🔒 Congruence PRESERVES…', id: '🔒 Kongruen mempertahankan…' },
+    keepItems: [
+      { en: 'Shape and size', id: 'Bentuk dan ukuran' },
+      { en: 'All side lengths', id: 'Semua panjang sisi' },
+      { en: 'All angle sizes · area · perimeter', id: 'Semua besar sudut · luas · keliling' },
+    ],
+    realTitle: { en: 'Congruence around you', id: 'Kongruen di sekitar Anda' },
+    realP: {
+      en: 'Mass-produced objects are congruent by design: identical machine gears, stamps from one printing plate, coins of the same value, window panes cut from the same pattern, puzzle pieces that must swap places. If a factory part is not congruent with its specification, it simply does not fit.',
+      id: 'Benda hasil produksi massal dirancang kongruen: roda gigi mesin yang identik, prangko dari satu pelat cetak, koin bernilai sama, kaca jendela dari pola yang sama, potongan puzzle yang harus bisa bertukar tempat. Jika komponen pabrik tidak kongruen dengan spesifikasinya, komponen itu tidak akan pas.'
+    },
+  },
+
+  conditions: {
+    kicker: { en: 'Concept 2 · The Conditions', id: 'Konsep 2 · Syarat' },
+    title: { en: 'When are two figures congruent?', id: 'Kapan dua bangun dikatakan kongruen?' },
+    lead: {
+      en: 'Two plane figures are congruent <b>if and only if ALL of these conditions hold</b>. You will use this exact checklist in Exercise 1.',
+      id: 'Dua bangun datar kongruen <b>jika dan hanya jika SEMUA syarat berikut terpenuhi</b>. Checklist ini akan Anda pakai di Latihan 1.'
+    },
+    conds: [
+      {
+        n: '1', t: { en: 'All pairs of <b>corresponding sides</b> are equal in length.', id: 'Semua pasangan <b>sisi bersesuaian</b> sama panjang.' },
+        s: { en: 'Compare every side with its partner — not just “the same number of sides”.', id: 'Bandingkan setiap sisi dengan pasangannya — bukan hanya “jumlah sisinya sama”.' },
+      },
+      {
+        n: '2', t: { en: 'All pairs of <b>corresponding angles</b> are equal in size.', id: 'Semua pasangan <b>sudut bersesuaian</b> sama besar.' },
+        s: { en: 'One angle that differs is enough to prove the figures are NOT congruent.', id: 'Satu sudut saja yang berbeda sudah cukup untuk membuktikan kedua bangun TIDAK kongruen.' },
+      },
+      {
+        n: '3', t: { en: 'Consequence: the <b>areas</b> are equal.', id: 'Akibat: <b>luas</b> keduanya sama.' },
+        s: { en: 'Follows automatically from 1 &amp; 2 — but on its own it proves nothing!', id: 'Otomatis berlaku jika 1 &amp; 2 terpenuhi — tapi sendirian tidak membuktikan apa-apa!' },
+      },
+      {
+        n: '4', t: { en: 'Consequence: the <b>perimeters</b> are equal.', id: 'Akibat: <b>keliling</b> keduanya sama.' },
+        s: { en: 'Same total boundary length — again, on its own it proves nothing.', id: 'Panjang tepi total sama — sekali lagi, sendirian tidak membuktikan apa-apa.' },
+      },
+    ],
+    warn: {
+      h: { en: '⚠️ The classic trap', id: '⚠️ Jebakan klasik' },
+      p1: {
+        en: '<b>Equal area</b> alone is not enough: rectangles 2×6 and 3×4 both have area 12 cm² but different sides. <b>Equal perimeter</b> alone is not enough: triangles 3-4-5 and 2-5-5 both use 12 cm of “wire” but have different angles.',
+        id: '<b>Luas sama</b> saja tidak cukup: persegi panjang 2×6 dan 3×4 sama-sama luas 12 cm² tetapi sisinya berbeda. <b>Keliling sama</b> saja juga tidak cukup: segitiga 3-4-5 dan 2-5-5 sama-sama “kawat” 12 cm tetapi sudutnya berbeda.'
+      },
+      p2: {
+        en: 'Rule of thumb: <b>prove congruence with sides and angles</b>; treat area and perimeter as supporting clues, never as proof.',
+        id: 'Panduan praktis: <b>buktikan kongruen lewat sisi dan sudut</b>; anggap luas dan keliling hanya petunjuk pendukung, bukan bukti.'
+      },
+    },
+    howTitle: { en: 'How to check two figures — 4 steps', id: 'Cara memeriksa dua bangun — 4 langkah' },
+    how: [
+      { en: 'Decide the correspondence: match the vertices/sides/angles of one figure to the other.', id: 'Tentukan korespondensi: pasangkan titik sudut/sisi/sudut bangun satu dengan bangun lainnya.' },
+      { en: 'Compare every pair of corresponding sides (tick condition 1 if ALL match).', id: 'Bandingkan setiap pasangan sisi bersesuaian (centang syarat 1 jika SEMUA cocok).' },
+      { en: 'Compare every pair of corresponding angles (tick condition 2 if ALL match).', id: 'Bandingkan setiap pasangan sudut bersesuaian (centang syarat 2 jika SEMUA cocok).' },
+      { en: 'All conditions hold → congruent (≅). Even ONE mismatch → NOT congruent.', id: 'Semua syarat terpenuhi → kongruen (≅). Cukup SATU saja yang tidak cocok → TIDAK kongruen.' },
+    ],
+    circleNote: {
+      en: ' Bonus: two circles are congruent exactly when their <b>radii</b> are equal — a circle has no “sides and angles” to compare.',
+      id: ' Bonus: dua lingkaran kongruen tepat saat <b>jari-jarinya</b> sama — lingkaran tidak punya “sisi dan sudut” untuk dibandingkan.'
+    },
+  },
+};
+/* ============================================================
+   PART 3b — criteria, traps, similarity, versus, wrap-up (EN/ID)
+   ============================================================ */
+CONTENT.criteria = {
+  kicker: { en: 'Concept 3 · Triangle Criteria', id: 'Konsep 3 · Kriteria Segitiga' },
+  title: { en: 'Five shortcuts for triangles: SSS · SAS · ASA · AAS · RHS', id: 'Lima jalan pintas untuk segitiga: SSS · SAS · ASA · AAS · RHS' },
+  lead: {
+    en: 'Checking every side and every angle is tiring. For <b>triangles</b>, mathematics guarantees that one well-chosen triple of equal parts forces <b>all</b> the other parts to be equal too. If ONE of these criteria holds, the triangles are congruent.',
+    id: 'Memeriksa setiap sisi dan setiap sudut melelahkan. Untuk <b>segitiga</b>, matematika menjamin bahwa satu kombinasi tiga bagian yang tepat akan memaksa <b>semua</b> bagian lainnya sama juga. Jika SALAH SATU kriteria berikut terpenuhi, kedua segitiga pasti kongruen.'
+  },
+  cards: [
+    {
+      tag: 'SSS', name: { en: 'Side – Side – Side', id: 'Sisi – Sisi – Sisi' },
+      p: { en: 'All three pairs of corresponding sides are equal.', id: 'Ketiga pasangan sisi bersesuaian sama panjang.' },
+      ex: { en: '△ with sides 3, 4, 5 ≅ △ with sides 3, 4, 5', id: '△ bersisi 3, 4, 5 ≅ △ bersisi 3, 4, 5' },
+    },
+    {
+      tag: 'SAS', name: { en: 'Side – Angle – Side', id: 'Sisi – Sudut – Sisi' },
+      p: { en: 'Two sides equal AND the <b>included</b> angle between them equal.', id: 'Dua sisi sama DAN <b>sudut apit</b> di antara keduanya sama besar.' },
+      ex: { en: '6 cm, 50°, 8 cm fixes the whole triangle', id: '6 cm, 50°, 8 cm sudah menentukan seluruh segitiga' },
+    },
+    {
+      tag: 'ASA', name: { en: 'Angle – Side – Angle', id: 'Sudut – Sisi – Sudut' },
+      p: { en: 'Two angles equal AND the <b>included</b> side between them equal.', id: 'Dua sudut sama DAN <b>sisi apit</b> di antara keduanya sama panjang.' },
+      ex: { en: '40°, 7 cm, 65° ⇒ third angle must be 75°', id: '40°, 7 cm, 65° ⇒ sudut ketiga pasti 75°' },
+    },
+    {
+      tag: 'AAS', name: { en: 'Angle – Angle – Side', id: 'Sudut – Sudut – Sisi' },
+      p: { en: 'Two angles equal AND one <b>non-included</b> side equal.', id: 'Dua sudut sama DAN satu sisi <b>non-apit</b> sama panjang.' },
+      ex: { en: '30° &amp; 70° force the third angle (80°), the side fixes the size', id: '30° &amp; 70° memaksa sudut ketiga (80°), sisinya menentukan ukuran' },
+    },
+    {
+      tag: 'RHS', name: { en: 'Right angle – Hypotenuse – Side', id: 'Sudut siku – Sisi miring – Sisi' },
+      p: { en: 'For right-angled triangles only: equal hypotenuse and one equal leg.', id: 'Hanya untuk segitiga siku-siku: sisi miring dan salah satu sisi tegak/sisi alas sama.' },
+      ex: { en: 'Hyp 13 &amp; leg 5 ⇒ other leg = √(13²−5²) = 12', id: 'Sisi miring 13 &amp; sisi 5 ⇒ sisi lain = √(13²−5²) = 12' },
+    },
+  ],
+  note: {
+    en: '💡 Why “one is enough”: the equal parts let you construct <b>only one possible triangle</b> (up to rotation/reflection). Two identical constructions must be congruent. In Exercise 1 you will still tick ALL four conditions — the criteria simply <i>guarantee</i> that they all hold.',
+    id: '💡 Mengapa “satu saja cukup”: bagian-bagian yang sama memungkinkan pembuatan <b>hanya satu segitiga yang mungkin</b> (diabaikan rotasi/refleksi). Dua hasil konstruksi yang identik pasti kongruen. Di Latihan 1 Anda tetap mencentang KEEMPAT syarat — kriteria hanya <i>menjamin</i> bahwa semuanya terpenuhi.'
+  },
+};
+
+CONTENT.traps = {
+  kicker: { en: 'Concept 4 · Common Traps', id: 'Konsep 4 · Jebakan Umum' },
+  title: { en: 'Looks convincing — but it is NOT a proof!', id: 'Terlihat meyakinkan — tapi BUKAN bukti!' },
+  t1: {
+    h: { en: '🚫 Trap 1 — AAA (three angles)', id: '🚫 Jebakan 1 — AAA (tiga sudut)' },
+    p: {
+      en: 'Equal angles only guarantee the same <b>shape</b>. Enlarge or shrink the triangle and every angle stays the same while every side changes. Example: triangles 6-8-10 and 9-12-15 both have angles 37°, 53°, 90° — they are <b>similar, not congruent</b>.',
+      id: 'Sudut yang sama hanya menjamin <b>bentuk</b> sama. Perbesar atau perkecil segitiganya, semua sudut tetap sama tetapi semua sisi berubah. Contoh: segitiga 6-8-10 dan 9-12-15 sama-sama bersudut 37°, 53°, 90° — keduanya <b>sebangun, bukan kongruen</b>.'
+    },
+  },
+  t2: {
+    h: { en: '🚫 Trap 2 — SSA (two sides, non-included angle)', id: '🚫 Jebakan 2 — SSA (dua sisi, sudut non-apit)' },
+    p: {
+      en: 'The same SSA data can build <b>two different triangles</b> (the “ambiguous case”): with sides 5, 7 and angle 40° at one end, the 7 cm side can swing to two positions, giving angles 45°+95° or 95°+45°... different triangles from identical data. That is why the angle must be <b>included</b> (SAS).',
+      id: 'Data SSA yang sama dapat membentuk <b>dua segitiga berbeda</b> (kasus ambigu): dengan sisi 5, 7 dan sudut 40° di salah satu ujung, sisi 7 cm dapat berayun ke dua posisi, menghasilkan dua segitiga berbeda dari data yang sama. Karena itulah sudutnya harus <b>sudut apit</b> (SAS).'
+    },
+  },
+  t3: {
+    h: { en: '🚫 Trap 3 — area or perimeter alone', id: '🚫 Jebakan 3 — luas atau keliling saja' },
+    p: {
+      en: 'Rectangles 2×6 and 3×4 share area 12 cm². Triangles 3-4-5 and 2-5-5 share perimeter 12 cm. Neither pair is congruent. <b>Never</b> conclude congruence from area or perimeter measurements.',
+      id: 'Persegi panjang 2×6 dan 3×4 sama-sama luas 12 cm². Segitiga 3-4-5 dan 2-5-5 sama-sama keliling 12 cm. Tidak ada satu pun pasangan ini yang kongruen. <b>Jangan pernah</b> menyimpulkan kongruen hanya dari luas atau keliling.'
+    },
+  },
+  t4: {
+    h: { en: '🚫 Trap 4 — all sides equal (quadrilaterals and beyond)', id: '🚫 Jebakan 4 — semua sisi sama (bangun ≥ 4 sisi)' },
+    p: {
+      en: 'SSS works only for <b>triangles</b> (a triangle is rigid). A rhombus with sides 5, 5, 5, 5 and angles 60°/120° has all sides equal to a square 5×5, but it is a different shape. Shapes with 4+ sides can <b>flex</b>, so you must check angles too.',
+      id: 'SSS hanya berlaku untuk <b>segitiga</b> (segitiga bersifat kaku). Belah ketupat bersisi 5, 5, 5, 5 dengan sudut 60°/120° sama sisi dengan persegi 5×5, tetapi bentuknya berbeda. Bangun dengan 4+ sisi bisa <b>melengkung/fleksibel</b>, jadi sudut juga harus diperiksa.'
+    },
+  },
+  safe: {
+    en: '✅ Safe tests for triangles: <b>SSS · SAS · ASA · AAS · RHS</b>. For general figures: <b>all corresponding sides AND all corresponding angles</b>.',
+    id: '✅ Uji yang sah untuk segitiga: <b>SSS · SAS · ASA · AAS · RHS</b>. Untuk bangun umum: <b>semua sisi bersesuaian DAN semua sudut bersesuaian</b>.'
+  },
+};
+
+CONTENT.similarity = {
+  kicker: { en: 'Concept 5 · Similarity', id: 'Konsep 5 · Kesebangunan' },
+  title: { en: 'Similar figures: same shape, different size', id: 'Bangun sebangun: bentuk sama, ukuran berbeda' },
+  defbox: {
+    h: { en: '📖 Definition', id: '📖 Definisi' },
+    p1: {
+      en: 'Two figures are <b>similar</b> (symbol ~) if <b>corresponding angles are equal</b> AND <b>corresponding sides are proportional</b> — every length of one figure equals the matching length of the other multiplied by the same <b>scale factor k</b>. Congruence is just similarity with <b>k = 1</b>.',
+      id: 'Dua bangun disebut <b>sebangun</b> (simbol ~) jika <b>sudut-sudut bersesuaian sama besar</b> DAN <b>sisi-sisi bersesuaian sebanding</b> — setiap panjang pada bangun pertama sama dengan panjang pasangannya dikali <b>faktor skala k</b> yang sama. Kongruen hanyalah sebangun dengan <b>k = 1</b>.'
+    },
+  },
+  kdef: {
+    en: 'Scale factor: <b>k = length on image ÷ corresponding length on object</b>. If k &gt; 1 the figure is enlarged, if 0 &lt; k &lt; 1 it is reduced.',
+    id: 'Faktor skala: <b>k = panjang pada bayangan ÷ panjang bersesuaian pada benda asal</b>. Jika k &gt; 1 bangun diperbesar, jika 0 &lt; k &lt; 1 diperkecil.'
+  },
+  demoTitle: { en: '🔬 Live experiment — drag the slider', id: '🔬 Percobaan langsung — geser slider' },
+  demoNote: { en: 'Watch: angles never change; every side multiplies by k; area multiplies by k².', id: 'Perhatikan: sudut tidak pernah berubah; setiap sisi dikali k; luas dikali k².' },
+  workedTitle: { en: 'Worked example', id: 'Contoh soal yang dikerjakan' },
+  worked: [
+    { en: 'A rectangle 3 cm × 5 cm is enlarged with scale factor k = 2. Image: 6 cm × 10 cm.', id: 'Persegi panjang 3 cm × 5 cm diperbesar dengan faktor skala k = 2. Bayangan: 6 cm × 10 cm.' },
+    { en: 'Perimeter: 16 cm → 32 cm = 16 × 2 &nbsp;(ratio = k).', id: 'Keliling: 16 cm → 32 cm = 16 × 2 &nbsp;(rasio = k).' },
+    { en: 'Area: 15 cm² → 60 cm² = 15 × 4 &nbsp;(ratio = k²).', id: 'Luas: 15 cm² → 60 cm² = 15 × 4 &nbsp;(rasio = k²).' },
+    { en: 'Finding a missing length: if the image side is 12 cm and k = 1.5, the object side is 12 ÷ 1.5 = 8 cm.', id: 'Mencari panjang yang hilang: jika sisi bayangan 12 cm dan k = 1.5, sisi asalnya 12 ÷ 1.5 = 8 cm.' },
+  ],
+  facts: [
+    { en: 'Corresponding angles: always equal', id: 'Sudut bersesuaian: selalu sama besar' },
+    { en: 'Sides scale by k', id: 'Sisi dikali k' },
+    { en: 'Perimeter scales by k', id: 'Keliling dikali k' },
+    { en: 'Area scales by k²', id: 'Luas dikali k²' },
+  ],
+  realTitle: { en: 'Similarity around you', id: 'Kesebangunan di sekitar Anda' },
+  realP: {
+    en: 'Maps (1 cm : 1 km means k = 100 000), architectural blueprints, photo enlargements, model cars, screen zoom, shadow-and-height measurements, and even your own X-ray images all rely on similarity — the shape stays, the scale changes.',
+    id: 'Peta (1 cm : 1 km berarti k = 100 000), gambar arsitektur, pembesaran foto, mobil miniature, zoom layar, pengukuran bayangan untuk menghitung tinggi, bahkan hasil rontgen Anda semua bergantung pada kesebangunan — bentuk tetap, skala berubah.'
+  },
+};
+
+CONTENT.versus = {
+  kicker: { en: 'Concept 6 · Compare', id: 'Konsep 6 · Perbandingan' },
+  title: { en: 'Congruent vs Similar — side by side', id: 'Kongruen vs Sebangun — berdampingan' },
+  header: { en: 'Aspect', id: 'Aspek' },
+  col1: { en: 'Congruent (≅)', id: 'Kongruen (≅)' },
+  col2: { en: 'Similar (~)', id: 'Sebangun (~)' },
+  rows: [
+    { a: { en: 'Shape', id: 'Bentuk' }, b: { en: 'Exactly the same', id: 'Persis sama' }, c: { en: 'Exactly the same', id: 'Persis sama' } },
+    { a: { en: 'Size', id: 'Ukuran' }, b: { en: 'Exactly the same', id: 'Persis sama' }, c: { en: 'May differ (scale factor k)', id: 'Boleh berbeda (faktor skala k)' } },
+    { a: { en: 'Corresponding angles', id: 'Sudut bersesuaian' }, b: { en: 'Equal', id: 'Sama besar' }, c: { en: 'Equal', id: 'Sama besar' } },
+    { a: { en: 'Corresponding sides', id: 'Sisi bersesuaian' }, b: { en: 'Equal', id: 'Sama panjang' }, c: { en: 'Proportional (× k)', id: 'Sebanding (× k)' } },
+    { a: { en: 'Perimeter ratio', id: 'Rasio keliling' }, b: { en: '1 : 1', id: '1 : 1' }, c: { en: 'k : 1', id: 'k : 1' } },
+    { a: { en: 'Area ratio', id: 'Rasio luas' }, b: { en: '1 : 1', id: '1 : 1' }, c: { en: 'k² : 1', id: 'k² : 1' } },
+    { a: { en: 'Transformation that maps one onto the other', id: 'Transformasi yang memetakan keduanya' }, b: { en: 'Translation, rotation, reflection', id: 'Translasi, rotasi, refleksi' }, c: { en: 'Enlargement (dilation) with centre', id: 'Dilatasi dengan pusat tertentu' } },
+    { a: { en: 'Everyday example', id: 'Contoh sehari-hari' }, b: { en: 'Two identical floor tiles', id: 'Dua ubin lantai identik' }, c: { en: 'A3 print of a phone photo', id: 'Cetakan A3 dari foto ponsel' } },
+  ],
+  bridge: {
+    en: '🔗 <b>The bridge:</b> every congruent pair is automatically similar (with k = 1), but similar pairs are only congruent when k = 1. In Exercise 1 you will meet Question 17 — a pair that looks “the same” because the angles match, yet is only similar.',
+    id: '🔗 <b>Jembatan konsep:</b> setiap pasangan kongruen otomatis sebangun (dengan k = 1), tetapi pasangan sebangun hanya kongruen jika k = 1. Di Latihan 1 Anda akan menjumpai Soal 17 — pasangan yang tampak “sama” karena sudutnya cocok, padahal hanya sebangun.'
+  },
+};
+
+CONTENT.conclusion = {
+  kicker: { en: 'Conclusion', id: 'Kesimpulan' },
+  title: { en: 'Six ideas to take home', id: 'Enam ide untuk dibawa pulang' },
+  items: [
+    { n: '1', en: '<b>Congruent</b> = exactly the same shape <i>and</i> the same size; symbol <b>≅</b>. Position, rotation and reflection do not matter.', id: '<b>Kongruen</b> = bentuk <i>dan</i> ukuran persis sama; simbol <b>≅</b>. Posisi, rotasi, dan refleksi tidak dipedulikan.' },
+    { n: '2', en: 'To prove congruence of plane figures, check that <b>all corresponding sides AND all corresponding angles</b> are equal — area and perimeter follow automatically.', id: 'Untuk membuktikan kongruen, periksa bahwa <b>semua sisi DAN semua sudut bersesuaian</b> sama — luas dan keliling otomatis mengikuti.' },
+    { n: '3', en: 'For triangles, <b>one criterion is enough</b>: SSS, SAS, ASA, AAS or RHS.', id: 'Untuk segitiga, <b>satu kriteria sudah cukup</b>: SSS, SAS, ASA, AAS, atau RHS.' },
+    { n: '4', en: '<b>Not valid as proofs:</b> AAA (only similarity), SSA (ambiguous), equal area only, equal perimeter only, and “all sides equal” for shapes with 4+ sides.', id: '<b>Tidak sah sebagai bukti:</b> AAA (hanya sebangun), SSA (ambigu), luas saja, keliling saja, dan “semua sisi sama” untuk bangun bersisi ≥ 4.' },
+    { n: '5', en: '<b>Similar</b> = same shape, different possible size: angles equal, sides × k, perimeter × k, area × k².', id: '<b>Sebangun</b> = bentuk sama, ukuran boleh berbeda: sudut sama, sisi × k, keliling × k, luas × k².' },
+    { n: '6', en: 'Reasoning beats guessing: in the HOTS items, a single mismatched part was enough to say “not congruent”, and one matching criterion was enough to say “congruent”.', id: 'Penalaran mengalahkan terkaan: pada soal HOTS, satu bagian saja yang tidak cocok sudah cukup untuk menyatakan “tidak kongruen”, dan satu kriteria yang cocok sudah cukup untuk menyatakan “kongruen”.' },
+  ],
+};
+
+CONTENT.reflection = {
+  kicker: { en: 'Reflection', id: 'Refleksi' },
+  title: { en: 'How was this lesson for you?', id: 'Bagaimana pelajaran ini untuk Anda?' },
+  rateLead: { en: 'Tap the stars (1 = not yet, 5 = very confident):', id: 'Ketuk bintang (1 = belum bisa, 5 = sangat percaya diri):' },
+  rates: [
+    { en: 'I can decide whether two figures are congruent using the conditions.', id: 'Saya bisa menentukan dua bangun kongruen menggunakan syaratnya.' },
+    { en: 'I can use SSS / SAS / ASA / AAS / RHS to prove triangle congruence.', id: 'Saya bisa menggunakan SSS / SAS / ASA / AAS / RHS untuk membuktikan kongruen segitiga.' },
+    { en: 'I can explain why AAA, SSA, area and perimeter are not valid tests.', id: 'Saya bisa menjelaskan mengapa AAA, SSA, luas, dan keliling bukan uji yang sah.' },
+    { en: 'I can work with similar figures and scale factors (k, k²).', id: 'Saya bisa bekerja dengan bangun sebangun dan faktor skala (k, k²).' },
+  ],
+  q321: { en: 'Now write your 3 – 2 – 1:', id: 'Sekarang tulis 3 – 2 – 1 Anda:' },
+  prompts: [
+    { label: { en: '3 things I learned today', id: '3 hal yang saya pelajari hari ini' }, ph: { en: 'e.g. the four conditions of congruence…', id: 'mis. empat syarat kongruen…' } },
+    { label: { en: '2 things I found interesting or surprising', id: '2 hal yang menurut saya menarik atau mengejutkan' }, ph: { en: 'e.g. equal area is not a proof…', id: 'mis. luas sama bukan bukti kongruen…' } },
+    { label: { en: '1 question I still have', id: '1 pertanyaan yang masih saya miliki' }, ph: { en: 'e.g. how do I choose between SAS and ASA…', id: 'mis. bagaimana memilih SAS atau ASA…' } },
+  ],
+  download: { en: '⬇ Download my reflection', id: '⬇ Unduh refleksi saya' },
+  saved: { en: 'Saved as reflection-grade8.txt ✓', id: 'Tersimpan sebagai reflection-grade8.txt ✓' },
+};
+
+CONTENT.thanks = {
+  title: { en: 'Thank You for Today! 🌟', id: 'Terima Kasih untuk Hari Ini! 🌟' },
+  p1: {
+    en: 'You proved congruence with sides and angles, survived the traps (AAA, SSA, “same area”), and used scale factors like a geometer.',
+    id: 'Anda telah membuktikan kongruen lewat sisi dan sudut, melewati berbagai jebakan (AAA, SSA, “luas sama”), dan menggunakan faktor skala seperti ahli geometri.'
+  },
+  home: {
+    en: '🏠 Homework challenge: find ONE pair of congruent objects and ONE pair of similar objects at home. Photograph them and be ready to defend your claim with the conditions or the scale factor!',
+    id: '🏠 Tantangan rumah: temukan SATU pasangan benda kongruen dan SATU pasangan benda sebangun di rumah. Foto dan siapkan pembelaan dengan syarat kongruen atau faktor skalanya!'
+  },
+  chips: [
+    { en: '≅ congruent: same shape & size', id: '≅ kongruen: bentuk & ukuran sama' },
+    { en: '~ similar: same shape, × k', id: '~ sebangun: bentuk sama, × k' },
+    { en: 'SSS · SAS · ASA · AAS · RHS', id: 'SSS · SAS · ASA · AAS · RHS' },
+  ],
+  bye: { en: 'See you in the next lesson — stay curious! 👋', id: 'Sampai jumpa di pelajaran berikutnya — tetap penasaran! 👋' },
+};
+/* ============================================================
+   PART 3c — HOTS cases + Exercise 1 (20 q) + Exercise 2 (4 rounds)
+   Spec kinds:
+     tri:  {solver:'SSS', s3:[AB,BC,CA]} | {solver:'SAS', s2:[x,y], inc:θ}
+           {solver:'ASA', an:[α,β], s:c} | {solver:'AAS', an:[α,β], s:a}
+           {solver:'RHS', leg:l, hyp:h}
+     quad: {type:'rect'|'square'|'rhombus'|'para', w,h,ang} | {type:'square', side}
+   pose: {rot:deg, flip:bool}
+   ============================================================ */
+const HOTS = [
+  {
+    t: { en: 'HOTS 1 · “Same area — so surely the same?”', id: 'HOTS 1 · “Luasnya sama — pasti bentuknya sama?”' },
+    f: [
+      { kind: 'quad', type: 'rect', w: 2, h: 6, pose: { rot: 6 }, name: { en: 'Card A · 2 cm × 6 cm', id: 'Kartu A · 2 cm × 6 cm' } },
+      { kind: 'quad', type: 'rect', w: 3, h: 4, pose: { rot: -6 }, name: { en: 'Card B · 3 cm × 4 cm', id: 'Kartu B · 3 cm × 4 cm' } },
+    ],
+    q: { en: 'Both cards have area 12 cm². Are they congruent?', id: 'Kedua kartu luasnya 12 cm². Apakah keduanya kongruen?' },
+    v: 'NO',
+    why: {
+      en: '<b>Not congruent.</b> Congruence requires ALL corresponding sides to be equal, but 2 ≠ 3 and 6 ≠ 4 — not a single side pair matches, even though the areas are both 12 cm². The perimeters expose the difference too: 2(2+6) = 16 cm vs 2(3+4) = 14 cm. Equal area is a supporting clue, never a proof.',
+      id: '<b>Tidak kongruen.</b> Kongruen mensyaratkan SEMUA sisi bersesuaian sama panjang, tetapi 2 ≠ 3 dan 6 ≠ 4 — tidak ada satu pasangan sisi pun yang cocok, meskipun luasnya sama-sama 12 cm². Keliling pun membedakannya: 2(2+6) = 16 cm vs 2(3+4) = 14 cm. Luas yang sama hanyalah petunjuk pendukung, bukan bukti.'
+    },
+  },
+  {
+    t: { en: 'HOTS 2 · “Same sides — so they must match?”', id: 'HOTS 2 · “Sisinya sama — pasti cocok dong?”' },
+    f: [
+      { kind: 'quad', type: 'para', w: 4, h: 6, ang: 60, pose: { rot: 0 }, name: { en: 'Figure P · parallelogram', id: 'Bangun P · jajargenjang' } },
+      { kind: 'quad', type: 'rect', w: 4, h: 6, pose: { rot: 0 }, name: { en: 'Figure Q · rectangle', id: 'Bangun Q · persegi panjang' } },
+    ],
+    q: { en: 'Both have sides 4, 6, 4, 6 and perimeter 20 cm. Congruent?', id: 'Keduanya bersisi 4, 6, 4, 6 dan berkeliling 20 cm. Kongruen?' },
+    v: 'NO',
+    why: {
+      en: '<b>Not congruent.</b> Condition 1 (sides) holds — 4=4, 6=6, and both perimeters are 20 cm — but condition 2 fails: the parallelogram has angles 60°/120° while the rectangle has 90°. Because the angle differs, the parallelogram is “squashed”: its area is 4·6·sin 60° ≈ 20.8 cm² vs 24 cm². For shapes with 4 or more sides, equal sides alone is never enough.',
+      id: '<b>Tidak kongruen.</b> Syarat 1 (sisi) terpenuhi — 4=4, 6=6, keduanya berkeliling 20 cm — tetapi syarat 2 gagal: jajargenjang bersudut 60°/120° sedangkan persegi panjang 90°. Karena sudutnya berbeda, jajargenjang seperti “diremas”: luasnya 4·6·sin 60° ≈ 20,8 cm² vs 24 cm². Untuk bangun bersisi ≥ 4, sisi yang sama saja tidak pernah cukup.'
+    },
+  },
+  {
+    t: { en: 'HOTS 3 · “A mirror image — is it still congruent?”', id: 'HOTS 3 · “Bayangan cermin — tetap kongruen?”' },
+    f: [
+      { kind: 'tri', solver: 'RHS', leg: 5, hyp: 13, pose: { rot: 8 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'tri', solver: 'RHS', leg: 5, hyp: 13, pose: { rot: -14, flip: true }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    q: { en: 'Figure Q is a reflected, rotated copy of Figure P. Are they congruent?', id: 'Bangun Q adalah salinan refleksi dan rotasi dari Bangun P. Apakah keduanya kongruen?' },
+    v: 'YES',
+    why: {
+      en: '<b>Congruent.</b> Reflection and rotation do not change any length or angle: the sides are 5, 12, 13 in both figures, and the angles 23°, 67°, 90° match pair for pair (RHS criterion). Matching every part: 5↔5, 12↔12, 13↔13. Congruence explicitly ignores position and orientation — after one flip, Q covers P exactly.',
+      id: '<b>Kongruen.</b> Refleksi dan rotasi tidak mengubah panjang maupun sudut: kedua bangun bersisi 5, 12, 13, dan sudut 23°, 67°, 90° cocok sepasang demi sepasang (kriteria RHS). Semua bagian cocok: 5↔5, 12↔12, 13↔13. Kongruen secara eksplisit mengabaikan posisi dan orientasi — setelah satu kali dilipat/cerminkan, Q menutupi P dengan tepat.'
+    },
+  },
+  {
+    t: { en: 'HOTS 4 · “Same angles — so the same triangle?”', id: 'HOTS 4 · “Sudutnya sama — segitiganya sama?”' },
+    f: [
+      { kind: 'tri', solver: 'SSS', s3: [4, 6, 8], pose: { rot: 6 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'tri', solver: 'SSS', s3: [6, 9, 12], pose: { rot: -8, flip: true }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    q: { en: 'Both triangles have angles 29°, 47°, 104°. Congruent?', id: 'Kedua segitiga bersudut 29°, 47°, 104°. Kongruen?' },
+    v: 'NO',
+    why: {
+      en: '<b>Not congruent — but similar!</b> Every angle matches (29° = 29°, 47° = 47°, 104° = 104°), yet no side matches: 4≠6, 6≠9, 8≠12. Each side of Q is exactly 1.5× the side of P, so Q is an enlargement of P with scale factor k = 1.5 — the pair is SIMILAR. The area check confirms it: 26.1 = 11.6 × 1.5². Similar pairs are congruent only when k = 1.',
+      id: '<b>Tidak kongruen — tetapi sebangun!</b> Semua sudut cocok (29° = 29°, 47° = 47°, 104° = 104°), tetapi tidak ada sisi yang cocok: 4≠6, 6≠9, 8≠12. Setiap sisi Q tepat 1,5× sisi P, jadi Q adalah hasil perbesaran P dengan faktor skala k = 1,5 — pasangan ini SEBANGUN. Luas mengonfirmasi: 26,1 = 11,6 × 1,5². Pasangan sebangun hanya kongruen jika k = 1.'
+    },
+  },
+];
+
+/* ---------------- EXERCISE 1 — 20 questions ---------------- */
+const EX1 = [
+  {
+    ctx: { en: 'Two triangular sails cut from the same pattern.', id: 'Dua layar segitiga dipotong dari pola yang sama.' },
+    f: [
+      { kind: 'tri', solver: 'SSS', s3: [3, 4, 5], pose: { rot: 8 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'tri', solver: 'SSS', s3: [3, 4, 5], pose: { rot: -12, flip: true }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'C', crit: { en: 'SSS', id: 'SSS' },
+    why: { en: 'Every pair of corresponding sides is equal: 3 = 3, 4 = 4, 5 = 5, even though Q is flipped and tilted. By the SSS criterion the triangles are congruent — so all angles (37°, 53°, 90°), the area (6.0 cm²) and the perimeter (12.0 cm) must match too. Ticking all four conditions is correct.', id: 'Semua pasangan sisi bersesuaian sama: 3 = 3, 4 = 4, 5 = 5, meskipun Q dicerminkan dan dimiringkan. Dengan kriteria SSS kedua segitiga kongruen — sehingga semua sudut (37°, 53°, 90°), luas (6,0 cm²), dan keliling (12,0 cm) juga pasti cocok. Mencentang keempat syarat adalah pilihan yang tepat.' },
+  },
+  {
+    ctx: { en: 'Two parts cut by a laser machine.', id: 'Dua komponen dipotong mesin laser.' },
+    f: [
+      { kind: 'tri', solver: 'SAS', s2: [6, 8], inc: 50, pose: { rot: 10 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'tri', solver: 'SAS', s2: [6, 8], inc: 50, pose: { rot: -15, flip: true }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'C', crit: { en: 'SAS', id: 'SAS' },
+    why: { en: 'Two sides and the included angle match: 6 = 6, 8 = 8, 50° = 50°. The SAS criterion forces the rest: the third side is 6.2 cm in both, the other angles are 48° and 82° in both, so areas (18.4 cm²) and perimeters (20.2 cm) agree as well. All four conditions hold.', id: 'Dua sisi dan sudut apitnya cocok: 6 = 6, 8 = 8, 50° = 50°. Kriteria SAS memaksa sisanya: sisi ketiga 6,2 cm di keduanya, sudut lainnya 48° dan 82° di keduanya, sehingga luas (18,4 cm²) dan keliling (20,2 cm) juga sama. Keempat syarat terpenuhi.' },
+  },
+  {
+    ctx: { en: 'Two wooden wedges for a roof frame.', id: 'Dua baji kayu untuk rangka atap.' },
+    f: [
+      { kind: 'tri', solver: 'ASA', an: [40, 65], s: 7, pose: { rot: 18 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'tri', solver: 'ASA', an: [40, 65], s: 7, pose: { rot: -6, flip: true }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'C', crit: { en: 'ASA', id: 'ASA' },
+    why: { en: 'The included side (7 cm) with its two end angles (40°, 65°) fixes the entire triangle: the third angle must be 180° − 40° − 65° = 75°, and the remaining sides must be 4.7 cm and 6.6 cm in both figures. ASA ⇒ congruent ⇒ all four conditions hold (area 14.8 cm², perimeter 18.2 cm).', id: 'Sisi apit (7 cm) dengan dua sudut ujungnya (40°, 65°) sudah menentukan seluruh segitiga: sudut ketiga pasti 180° − 40° − 65° = 75°, dan sisi lainnya pasti 4,7 cm serta 6,6 cm di kedua bangun. ASA ⇒ kongruen ⇒ keempat syarat terpenuhi (luas 14,8 cm², keliling 18,2 cm).' },
+  },
+  {
+    ctx: { en: 'Two right-angled metal brackets.', id: 'Dua penjuru logam siku-siku.' },
+    f: [
+      { kind: 'tri', solver: 'RHS', leg: 5, hyp: 13, pose: { rot: 12 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'tri', solver: 'RHS', leg: 5, hyp: 13, pose: { rot: -10, flip: true }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'C', crit: { en: 'RHS', id: 'RHS' },
+    why: { en: 'Both are right-angled with hypotenuse 13 cm and one leg 5 cm. Pythagoras forces the other leg: √(13² − 5²) = 12 cm in both. RHS ⇒ congruent: angles 23°, 67°, 90° match, and both have area 30.0 cm² and perimeter 30.0 cm. Fun fact: this triangle’s area and perimeter are numerically equal!', id: 'Keduanya siku-siku dengan sisi miring 13 cm dan satu sisi 5 cm. Teorema Pythagoras memaksa sisi ketiga: √(13² − 5²) = 12 cm di keduanya. RHS ⇒ kongruen: sudut 23°, 67°, 90° cocok, dan keduanya berluas 30,0 cm² serta berkeliling 30,0 cm. Fakta menarik: luas dan keliling segitiga ini sama besarnya!' },
+  },
+  {
+    ctx: { en: 'Two square floor tiles.', id: 'Dua ubin lantai persegi.' },
+    f: [
+      { kind: 'quad', type: 'square', side: 4, pose: { rot: 14 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'quad', type: 'square', side: 4, pose: { rot: -4, flip: true }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'C', crit: { en: 'All conditions', id: 'Semua syarat' },
+    why: { en: 'All four sides are 4 cm and all four angles are 90° in both figures — conditions 1 and 2 hold, so the equal area (16 cm²) and perimeter (16 cm) follow automatically. The tilt of Figure P is just a rotation; slide and turn it and it covers Q exactly.', id: 'Keempat sisi 4 cm dan keempat sudut 90° pada kedua bangun — syarat 1 dan 2 terpenuhi, sehingga luas (16 cm²) dan keliling (16 cm) yang sama otomatis mengikuti. Kemiringan Bangun P hanyalah rotasi; geser dan putar, P akan menutupi Q dengan tepat.' },
+  },
+  {
+    ctx: { en: 'Two equilateral warning signs.', id: 'Dua rambu peringatan segitiga sama sisi.' },
+    f: [
+      { kind: 'tri', solver: 'SSS', s3: [5, 5, 5], pose: { rot: 0 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'tri', solver: 'SSS', s3: [5, 5, 5], pose: { rot: 60 }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'C', crit: { en: 'SSS', id: 'SSS' },
+    why: { en: 'All sides are 5 cm in both triangles, which makes every angle 60° (equilateral). SSS ⇒ congruent, with equal areas (10.8 cm²) and perimeters (15.0 cm). Rotating Q by 60° changes nothing about its size or shape.', id: 'Semua sisi 5 cm pada kedua segitiga, sehingga semua sudutnya 60° (sama sisi). SSS ⇒ kongruen, dengan luas (10,8 cm²) dan keliling (15,0 cm) yang sama. Memutar Q sebesar 60° tidak mengubah ukuran maupun bentuknya.' },
+  },
+  {
+    ctx: { en: 'Two photo frames: portrait and landscape.', id: 'Dua bingkai foto: tegak dan mendatar.' },
+    f: [
+      { kind: 'quad', type: 'rect', w: 6, h: 10, pose: { rot: 8 }, name: { en: 'Figure P · portrait', id: 'Bangun P · tegak' } },
+      { kind: 'quad', type: 'rect', w: 10, h: 6, pose: { rot: -8 }, name: { en: 'Figure Q · landscape', id: 'Bangun Q · mendatar' } },
+    ],
+    ans: 'C', crit: { en: 'All conditions', id: 'Semua syarat' },
+    why: { en: 'Portrait 6×10 versus landscape 10×6 — rotate P by 90° and it covers Q exactly: each 6 cm side of P matches a 6 cm side of Q (just on a different edge), and the same for the 10 cm sides. All angles are 90°, area 60 cm² and perimeter 32 cm in both. HOTS point: correspondence may look “swapped”, but congruence ignores orientation.', id: 'Tegak 6×10 versus mendatar 10×6 — putar P sebesar 90° dan P menutupi Q dengan tepat: setiap sisi 6 cm milik P cocok dengan sisi 6 cm milik Q (hanya di tepi yang berbeda), begitu juga sisi 10 cm. Semua sudut 90°, luas 60 cm², dan keliling 32 cm pada keduanya. Poin HOTS: korespondensi mungkin tampak “tertukar”, tetapi kongruen tidak peduli orientasi.' },
+  },
+  {
+    ctx: { en: 'Two parallelogram picture frames.', id: 'Dua bingkai foto berbentuk jajargenjang.' },
+    f: [
+      { kind: 'quad', type: 'para', w: 5, h: 8, ang: 60, pose: { rot: 0 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'quad', type: 'para', w: 5, h: 8, ang: 60, pose: { rot: 12, flip: true }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'C', crit: { en: 'All conditions', id: 'Semua syarat' },
+    why: { en: 'Q leans to the opposite side because it is a mirror image. But a reflection preserves every length and angle: sides are 5, 8, 5, 8 and the angles are 60°/120° in both; areas (34.6 cm²) and perimeters (26.0 cm) are equal too. Mirror images ARE congruent — this is one of the ideas people get wrong most often.', id: 'Q condong ke sisi berlawanan karena merupakan bayangan cermin. Namun refleksi mempertahankan setiap panjang dan sudut: kedua bangun bersisi 5, 8, 5, 8 dan bersudut 60°/120°; luas (34,6 cm²) dan keliling (26,0 cm) juga sama. Bayangan cermin ITU kongruen — ini salah satu hal yang paling sering salah dipahami.' },
+  },
+  {
+    ctx: { en: 'Two machine components.', id: 'Dua komponen mesin.' },
+    f: [
+      { kind: 'tri', solver: 'SAS', s2: [9, 6], inc: 35, pose: { rot: -8 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'tri', solver: 'SAS', s2: [9, 6], inc: 35, pose: { rot: 14 }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'C', crit: { en: 'SAS', id: 'SAS' },
+    why: { en: 'Sides 9 and 6 with included angle 35° appear in both figures. SAS fixes everything else: the third side is 5.3 cm, and the remaining angles are 40° and 105° in both. Areas (15.5 cm²) and perimeters (20.3 cm) agree. All four conditions hold — congruent.', id: 'Sisi 9 dan 6 dengan sudut apit 35° muncul di kedua bangun. SAS menentukan sisanya: sisi ketiga 5,3 cm, dan sudut lainnya 40° serta 105° di keduanya. Luas (15,5 cm²) dan keliling (20,3 cm) sama. Keempat syarat terpenuhi — kongruen.' },
+  },
+  {
+    ctx: { en: 'Two slices of watermelon.', id: 'Dua potongan semangka.' },
+    f: [
+      { kind: 'tri', solver: 'AAS', an: [30, 70], s: 8, pose: { rot: 6 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'tri', solver: 'AAS', an: [30, 70], s: 8, pose: { rot: -14, flip: true }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'C', crit: { en: 'AAS', id: 'AAS' },
+    why: { en: 'The angles 30° and 70° force the third angle to be 80° in both triangles, and the 8 cm side (opposite the 30° angle) fixes the scale. AAS ⇒ congruent: all sides (8, 15.0, 15.8) and all angles match, so areas (59.2 cm²) and perimeters (38.8 cm) are equal too.', id: 'Sudut 30° dan 70° memaksa sudut ketiga menjadi 80° pada kedua segitiga, dan sisi 8 cm (menghadap sudut 30°) menentukan ukurannya. AAS ⇒ kongruen: semua sisi (8, 15,0, 15,8) dan semua sudut cocok, sehingga luas (59,2 cm²) dan keliling (38,8 cm) juga sama.' },
+  },
+  {
+    ctx: { en: 'Two triangular brackets.', id: 'Dua penjuru segitiga.' },
+    f: [
+      { kind: 'tri', solver: 'SSS', s3: [3, 4, 5], pose: { rot: 10 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'tri', solver: 'SSS', s3: [3, 4, 6], pose: { rot: -10 }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'N', crit: { en: 'One side fails', id: 'Satu sisi tidak cocok' },
+    why: { en: 'One pair of sides fails: 5 ≠ 6. A single mismatch is enough — condition 1 is broken, so the triangles CANNOT be congruent. In fact the 6 cm triangle is “flatter”: its biggest angle is 117° instead of 90°, its area drops to 5.3 cm² and its perimeter grows to 13.0 cm. Conditions met: none.', id: 'Satu pasangan sisi gagal: 5 ≠ 6. Satu ketidakcocokan saja sudah cukup — syarat 1 gugur, sehingga kedua segitiga TIDAK MUNGKIN kongruen. Bahkan segitiga bersisi 6 cm terlihat “lebih landai”: sudut terbesarnya 117° alih-alih 90°, luasnya turun menjadi 5,3 cm², dan kelilingnya naik menjadi 13,0 cm. Syarat yang terpenuhi: tidak ada.' },
+  },
+  {
+    ctx: { en: 'Two wire triangles made from the same wire.', id: 'Dua segitiga kawat dari kawat yang sama.' },
+    f: [
+      { kind: 'tri', solver: 'SSS', s3: [3, 4, 5], pose: { rot: 6 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'tri', solver: 'SSS', s3: [2, 5, 5], pose: { rot: -6, flip: true }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'N', crit: { en: 'Equal perimeter only', id: 'Hanya keliling yang sama' },
+    why: { en: 'HOTS! Both triangles use exactly 12.0 cm of wire, so the perimeter condition (4) is met — but that is the ONLY condition met. No side matches: 3 ≠ 2, 4 ≠ 5. The angles differ completely (37°/53°/90° vs 23°/78°/78°) and even the areas differ (6.0 vs 4.9 cm²). Equal perimeter alone never proves congruence.', id: 'HOTS! Kedua segitiga memakai kawat tepat 12,0 cm, jadi syarat keliling (4) terpenuhi — tetapi itu SATU-SATUNYA syarat yang terpenuhi. Tidak ada sisi yang cocok: 3 ≠ 2, 4 ≠ 5. Sudutnya berbeda total (37°/53°/90° vs 23°/78°/78°) bahkan luasnya pun berbeda (6,0 vs 4,9 cm²). Keliling yang sama saja tidak pernah membuktikan kongruen.' },
+  },
+  {
+    ctx: { en: 'Two rectangular photos with the same area.', id: 'Dua foto persegi panjang berluas sama.' },
+    f: [
+      { kind: 'quad', type: 'rect', w: 2, h: 6, pose: { rot: 7 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'quad', type: 'rect', w: 3, h: 4, pose: { rot: -7, flip: true }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'N', crit: { en: 'Equal area only', id: 'Hanya luas yang sama' },
+    why: { en: 'Both have area 12.0 cm² (condition 3 ✓) and four right angles (condition 2 ✓), but condition 1 fails: sides 2 and 6 vs 3 and 4. The perimeters even differ: 16.0 vs 14.0 cm. Remember HOTS 1: infinitely many rectangles share the same area — equal area does NOT mean congruent.', id: 'Keduanya berluas 12,0 cm² (syarat 3 ✓) dan memiliki empat sudut siku (syarat 2 ✓), tetapi syarat 1 gagal: sisi 2 dan 6 vs 3 dan 4. Kelilingnya pun berbeda: 16,0 vs 14,0 cm. Ingat HOTS 1: tak terhingga banyak persegi panjang berluas sama — luas sama TIDAK berarti kongruen.' },
+  },
+  {
+    ctx: { en: 'Two phone screens.', id: 'Dua layar ponsel.' },
+    f: [
+      { kind: 'quad', type: 'rect', w: 1, h: 8, pose: { rot: 5 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'quad', type: 'rect', w: 2, h: 4, pose: { rot: -5 }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'N', crit: { en: 'Equal area only', id: 'Hanya luas yang sama' },
+    why: { en: 'The areas are equal (8.0 cm² ✓) but everything else differs: sides 1, 8 vs 2, 4 (condition 1 ✗) and perimeters 18.0 vs 12.0 cm (condition 4 ✗). Two failed conditions — clearly not congruent. A 1×8 rectangle is a long thin strip; a 2×4 rectangle is short and wide, even though both “contain” 8 cm².', id: 'Luasnya sama (8,0 cm² ✓) tetapi hal lainnya berbeda semua: sisi 1, 8 vs 2, 4 (syarat 1 ✗) dan keliling 18,0 vs 12,0 cm (syarat 4 ✗). Dua syarat gugur — jelas tidak kongruen. Persegi panjang 1×8 adalah strip panjang dan tipis; 2×4 pendek dan lebar, meskipun keduanya “memuat” 8 cm².' },
+  },
+  {
+    ctx: { en: 'Two rhombus-shaped kites.', id: 'Dua layang-layang berbentuk belah ketupat.' },
+    f: [
+      { kind: 'quad', type: 'rhombus', side: 5, ang: 60, pose: { rot: 0 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'quad', type: 'rhombus', side: 5, ang: 90, pose: { rot: -8, flip: true }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'N', crit: { en: 'Equal sides only', id: 'Hanya sisi yang sama' },
+    why: { en: 'All four sides are 5 cm in both (condition 1 ✓, perimeter 20.0 cm ✓) — but condition 2 fails: P has angles 60°/120° while Q (a square) has 90°. The shape is genuinely different, confirmed by the areas: 21.7 vs 25.0 cm². HOTS point: “all sides equal” is a valid test for TRIANGLES (SSS) but not for quadrilaterals — a rhombus can flex into a square without changing any side length.', id: 'Keempat sisi 5 cm pada keduanya (syarat 1 ✓, keliling 20,0 cm ✓) — tetapi syarat 2 gagal: P bersudut 60°/120° sedangkan Q (persegi) 90°. Bentuknya sungguh berbeda, terbukti dari luasnya: 21,7 vs 25,0 cm². Poin HOTS: “semua sisi sama” sah untuk SEGITIGA (SSS) tetapi tidak untuk segiempat — belah ketupat dapat “ditekuk” menjadi persegi tanpa mengubah satu pun panjang sisi.' },
+  },
+  {
+    ctx: { en: 'Two wedges cut from a cake.', id: 'Dua potongan kue.' },
+    f: [
+      { kind: 'tri', solver: 'SAS', s2: [5, 7], inc: 40, pose: { rot: 8 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'tri', solver: 'SAS', s2: [5, 7], inc: 55, pose: { rot: -8 }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'N', crit: { en: 'Included angle differs', id: 'Sudut apit berbeda' },
+    why: { en: 'Two sides match (5 = 5, 7 = 7) but the included angle does not: 40° ≠ 55°. That single difference changes everything else: the third side is 4.5 vs 5.8 cm, the other angles are 45°/95° vs 45°/80° (the shared 45° is a coincidence!), and area 11.2 vs 14.3 cm². One failed condition ⇒ not congruent.', id: 'Dua sisi cocok (5 = 5, 7 = 7) tetapi sudut apitnya tidak: 40° ≠ 55°. Satu perbedaan itu mengubah segalanya: sisi ketiga 4,5 vs 5,8 cm, sudut lainnya 45°/95° vs 45°/80° (sudut 45° yang sama hanyalah kebetulan!), dan luas 11,2 vs 14,3 cm². Satu syarat gugur ⇒ tidak kongruen.' },
+  },
+  {
+    ctx: { en: 'Two right triangles that look “the same”.', id: 'Dua segitiga siku yang tampak “sama”.' },
+    f: [
+      { kind: 'tri', solver: 'SSS', s3: [6, 8, 10], pose: { rot: 7 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'tri', solver: 'SSS', s3: [9, 12, 15], pose: { rot: -7, flip: true }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'N', crit: { en: 'Equal angles only (AAA)', id: 'Hanya sudut yang sama (AAA)' },
+    why: { en: 'Every angle matches (37°, 53°, 90° ✓ — condition 2 holds) but NO side matches: 6 ≠ 9, 8 ≠ 12, 10 ≠ 15 (condition 1 ✗). Q is an enlargement of P with scale factor 1.5: areas 24 vs 54 cm², perimeters 24 vs 36 cm. This is exactly the AAA trap — equal angles prove SIMILARITY, never congruence.', id: 'Semua sudut cocok (37°, 53°, 90° ✓ — syarat 2 terpenuhi) tetapi TIDAK ADA sisi yang cocok: 6 ≠ 9, 8 ≠ 12, 10 ≠ 15 (syarat 1 ✗). Q adalah perbesaran P dengan faktor skala 1,5: luas 24 vs 54 cm², keliling 24 vs 36 cm. Inilah jebakan AAA — sudut yang sama membuktikan SEBANGUN, tidak pernah kongruen.' },
+  },
+  {
+    ctx: { en: 'Two square sticky notes.', id: 'Dua kertas tempel persegi.' },
+    f: [
+      { kind: 'quad', type: 'square', side: 3, pose: { rot: 9 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'quad', type: 'square', side: 5, pose: { rot: -9, flip: true }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'N', crit: { en: 'Equal angles only', id: 'Hanya sudut yang sama' },
+    why: { en: 'All angles are 90° in both squares (condition 2 ✓), but sides are 3 vs 5 (✗), areas 9.0 vs 25.0 cm² (✗), perimeters 12.0 vs 20.0 cm (✗). Q is an enlargement of P with k = 5/3 — similar, not congruent. Only ONE condition holds, and congruence needs all of them.', id: 'Semua sudut 90° pada kedua persegi (syarat 2 ✓), tetapi sisinya 3 vs 5 (✗), luas 9,0 vs 25,0 cm² (✗), keliling 12,0 vs 20,0 cm (✗). Q adalah perbesaran P dengan k = 5/3 — sebangun, bukan kongruen. Hanya SATU syarat yang terpenuhi, padahal kongruen menuntut semuanya.' },
+  },
+  {
+    ctx: { en: 'Two isosceles triangles with the same area.', id: 'Dua segitiga sama kaki berluas sama.' },
+    f: [
+      { kind: 'tri', solver: 'SSS', s3: [5, 5, 6], pose: { rot: 5 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'tri', solver: 'SSS', s3: [5, 5, 8], pose: { rot: -5, flip: true }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'N', crit: { en: 'Equal area only', id: 'Hanya luas yang sama' },
+    why: { en: 'Tricky! Both triangles have area 12.0 cm² (✓) and two matching sides (5 = 5, 5 = 5), but the base differs: 6 ≠ 8 (condition 1 ✗). The wider base changes the apex angle dramatically: 74° vs 106°, and the perimeter (16.0 vs 18.0 cm ✗). Same area does not decide congruence — check the sides and angles!', id: 'Menipu! Kedua segitiga berluas 12,0 cm² (✓) dan punya dua sisi yang cocok (5 = 5, 5 = 5), tetapi alasnya berbeda: 6 ≠ 8 (syarat 1 ✗). Alas yang lebih lebar mengubah sudut puncak secara drastis: 74° vs 106°, begitu pula kelilingnya (16,0 vs 18,0 cm ✗). Luas yang sama tidak menentukan kongruen — periksa sisi dan sudutnya!' },
+  },
+  {
+    ctx: { en: 'A parallelogram and a rectangle with the same sides.', id: 'Jajargenjang dan persegi panjang bersisi sama.' },
+    f: [
+      { kind: 'quad', type: 'para', w: 4, h: 6, ang: 60, pose: { rot: 0 }, name: { en: 'Figure P', id: 'Bangun P' } },
+      { kind: 'quad', type: 'rect', w: 4, h: 6, pose: { rot: 0, flip: true }, name: { en: 'Figure Q', id: 'Bangun Q' } },
+    ],
+    ans: 'N', crit: { en: 'Sides equal, angles differ', id: 'Sisi sama, sudut berbeda' },
+    why: { en: 'The sides all match (4, 6, 4, 6 ✓) and both perimeters are 20.0 cm (✓), but the angles differ: 60°/120° vs 90° (condition 2 ✗). “Squashing” the rectangle into a parallelogram also lowers the area: 20.8 vs 24.0 cm² (✗). HOTS point: equal sides + equal perimeter is STILL not a congruence proof when the shape can flex.', id: 'Semua sisi cocok (4, 6, 4, 6 ✓) dan keliling keduanya 20,0 cm (✓), tetapi sudutnya berbeda: 60°/120° vs 90° (syarat 2 ✗). “Meremas” persegi panjang menjadi jajargenjang juga menurunkan luasnya: 20,8 vs 24,0 cm² (✗). Poin HOTS: sisi sama + keliling sama TETAP bukan bukti kongruen ketika bangunnya bisa berubah bentuk.' },
+  },
+];
+
+/* ---------------- EXERCISE 2 — find the congruent twin ---------------- */
+const EX2 = [
+  {
+    ctx: { en: 'Round 1 · Triangles — the reference is a 6-8-10 right triangle.', id: 'Ronde 1 · Segitiga — acuan adalah segitiga siku 6-8-10.' },
+    ref: { kind: 'tri', solver: 'SSS', s3: [6, 8, 10], pose: { rot: 6 }, name: { en: 'Reference', id: 'Acuan' } },
+    opts: [
+      { spec: { kind: 'tri', solver: 'SSS', s3: [6, 8, 10], pose: { rot: -10, flip: true } }, ok: true,
+        note: { en: 'Same sides 6, 8, 10 and same angles 37°/53°/90° — just flipped. CONGRUENT ✔ (SSS).', id: 'Sisi sama 6, 8, 10 dan sudut sama 37°/53°/90° — hanya dicerminkan. KONGRUEN ✔ (SSS).' } },
+      { spec: { kind: 'tri', solver: 'SSS', s3: [9, 12, 15], pose: { rot: 4 } }, ok: false,
+        note: { en: 'All angles match but every side is ×1.5. Similar, NOT congruent.', id: 'Semua sudut cocok tetapi setiap sisi ×1,5. Sebangun, BUKAN kongruen.' } },
+      { spec: { kind: 'tri', solver: 'RHS', leg: 5, hyp: 13, pose: { rot: -6 } }, ok: false,
+        note: { en: 'Also right-angled, but sides and acute angles differ (23°/67°/90°).', id: 'Juga siku-siku, tetapi sisi dan sudut lancipnya berbeda (23°/67°/90°).' } },
+      { spec: { kind: 'tri', solver: 'SSS', s3: [6, 8, 11], pose: { rot: 8, flip: true } }, ok: false,
+        note: { en: 'Only one side pair matches; angles 32°/45°/103° differ.', id: 'Hanya satu pasangan sisi yang cocok; sudut 32°/45°/103° berbeda.' } },
+    ],
+  },
+  {
+    ctx: { en: 'Round 2 · Rectangles — the reference is 3 cm × 8 cm.', id: 'Ronde 2 · Persegi panjang — acuan 3 cm × 8 cm.' },
+    ref: { kind: 'quad', type: 'rect', w: 3, h: 8, pose: { rot: 5 }, name: { en: 'Reference', id: 'Acuan' } },
+    opts: [
+      { spec: { kind: 'quad', type: 'rect', w: 4, h: 6, pose: { rot: -5 } }, ok: false,
+        note: { en: 'Same area (24 cm²) but sides 4, 6 differ and perimeter 20 ≠ 22 cm.', id: 'Luas sama (24 cm²) tetapi sisi 4, 6 berbeda dan keliling 20 ≠ 22 cm.' } },
+      { spec: { kind: 'quad', type: 'rect', w: 2, h: 12, pose: { rot: 4, flip: true } }, ok: false,
+        note: { en: 'Same area (24 cm²) but a long thin strip — perimeter 28 ≠ 22 cm.', id: 'Luas sama (24 cm²) tetapi berupa strip panjang — keliling 28 ≠ 22 cm.' } },
+      { spec: { kind: 'quad', type: 'rect', w: 8, h: 3, pose: { rot: -6 } }, ok: true,
+        note: { en: 'The same rectangle rotated 90°: sides 8↔8, 3↔3, all angles 90°. CONGRUENT ✔', id: 'Persegi panjang yang sama diputar 90°: sisi 8↔8, 3↔3, semua sudut 90°. KONGRUEN ✔' } },
+      { spec: { kind: 'quad', type: 'rect', w: 3, h: 7, pose: { rot: 7, flip: true } }, ok: false,
+        note: { en: 'Only one side matches; 7 ≠ 8 and the area differs (21 vs 24 cm²).', id: 'Hanya satu sisi yang cocok; 7 ≠ 8 dan luasnya berbeda (21 vs 24 cm²).' } },
+    ],
+  },
+  {
+    ctx: { en: 'Round 3 · Triangles — the reference is fixed by SAS: 5, 6, ∠40°.', id: 'Ronde 3 · Segitiga — acuan ditentukan oleh SAS: 5, 6, ∠40°.' },
+    ref: { kind: 'tri', solver: 'SAS', s2: [5, 6], inc: 40, pose: { rot: 8 }, name: { en: 'Reference', id: 'Acuan' } },
+    opts: [
+      { spec: { kind: 'tri', solver: 'SAS', s2: [5, 6], inc: 55, pose: { rot: -8 } }, ok: false,
+        note: { en: 'Two sides match but the included angle differs: 55° ≠ 40°. The third side becomes 5.2 instead of 3.9 cm.', id: 'Dua sisi cocok tetapi sudut apitnya berbeda: 55° ≠ 40°. Sisi ketiganya menjadi 5,2 alih-alih 3,9 cm.' } },
+      { spec: { kind: 'tri', solver: 'SSS', s3: [5, 6, 3.9], pose: { rot: -12, flip: true } }, ok: true,
+        note: { en: 'Exactly the same sides (5, 6, 3.9) and angles (40°/56°/84°) — drawn upside down. CONGRUENT ✔ (SSS).', id: 'Sisi persis sama (5, 6, 3,9) dan sudut (40°/56°/84°) — digambar terbalik. KONGRUEN ✔ (SSS).' } },
+      { spec: { kind: 'tri', solver: 'SSS', s3: [10, 12, 7.8], pose: { rot: 6 } }, ok: false,
+        note: { en: 'Angles all match but sides are ×2 — similar, NOT congruent.', id: 'Semua sudut cocok tetapi sisinya ×2 — sebangun, BUKAN kongruen.' } },
+      { spec: { kind: 'tri', solver: 'SSS', s3: [5, 6, 4.6], pose: { rot: -4, flip: true } }, ok: false,
+        note: { en: 'Deceptively close: 4.6 ≠ 3.9 cm, angles 48°/54°/77° differ too.', id: 'Tampak mirip: 4,6 ≠ 3,9 cm, sudut 48°/54°/77° juga berbeda.' } },
+    ],
+  },
+  {
+    ctx: { en: 'Round 4 · Quadrilaterals — the reference is a rhombus, side 7, angles 70°/110°.', id: 'Ronde 4 · Segiempat — acuan adalah belah ketupat, sisi 7, sudut 70°/110°.' },
+    ref: { kind: 'quad', type: 'rhombus', side: 7, ang: 70, pose: { rot: 6 }, name: { en: 'Reference', id: 'Acuan' } },
+    opts: [
+      { spec: { kind: 'quad', type: 'square', side: 7, pose: { rot: -6 } }, ok: false,
+        note: { en: 'All sides 7 ✓ and perimeter 28 ✓, but angles are 90° ≠ 70°/110° (area 49 vs 46 cm²).', id: 'Semua sisi 7 ✓ dan keliling 28 ✓, tetapi sudutnya 90° ≠ 70°/110° (luas 49 vs 46 cm²).' } },
+      { spec: { kind: 'quad', type: 'rhombus', side: 7, ang: 70, pose: { rot: -10, flip: true } }, ok: true,
+        note: { en: 'Same sides (7, 7, 7, 7) and same angles (70°/110°) — just rotated and reflected. CONGRUENT ✔', id: 'Sisi sama (7, 7, 7, 7) dan sudut sama (70°/110°) — hanya diputar dan dicerminkan. KONGRUEN ✔' } },
+      { spec: { kind: 'quad', type: 'rhombus', side: 8, ang: 70, pose: { rot: 5 } }, ok: false,
+        note: { en: 'Same angles but sides 8 ≠ 7 — similar, NOT congruent (area 60.1 vs 46.0 cm²).', id: 'Sudut sama tetapi sisi 8 ≠ 7 — sebangun, BUKAN kongruen (luas 60,1 vs 46,0 cm²).' } },
+      { spec: { kind: 'quad', type: 'para', w: 7, h: 5, ang: 70, pose: { rot: -4, flip: true } }, ok: false,
+        note: { en: 'Same angles, but sides 7, 5 ≠ 7, 7 and the area drops to 32.9 cm².', id: 'Sudut sama, tetapi sisi 7, 5 ≠ 7, 7 dan luasnya turun menjadi 32,9 cm².' } },
+    ],
+  },
+];
+/* ============================================================
+   PART 4a — Geometry engine: solvers + SVG renderer
+   ============================================================ */
+const F1 = x => (Math.round(x * 10) / 10).toFixed(1);
+const FV = x => { const v = Math.round(x * 10) / 10; return (Math.abs(v % 1) < 1e-9 ? String(Math.round(v)) : v.toFixed(1)); };
+const F0 = x => String(Math.round(x));
+const DEG = Math.PI / 180;
+
+function angAt(P, Q, R) { /* angle at P between Q and R, degrees */
+  const v1 = [Q[0] - P[0], Q[1] - P[1]], v2 = [R[0] - P[0], R[1] - P[1]];
+  const d = (v1[0] * v2[0] + v1[1] * v2[1]) / ((Math.hypot(v1[0], v1[1]) * Math.hypot(v2[0], v2[1])) || 1);
+  return Math.acos(Math.max(-1, Math.min(1, d))) / DEG;
+}
+function triFromSides(c, a, b) { /* c=AB, a=BC (opp A), b=CA (opp B) */
+  const x = (b * b + c * c - a * a) / (2 * c);
+  const y = Math.sqrt(Math.max(0, b * b - x * x));
+  const A = [0, 0], B = [c, 0], C = [x, y];
+  return {
+    verts: [A, B, C],
+    edgeSides: [c, a, b],           /* AB, BC, CA */
+    angles: [angAt(A, B, C), angAt(B, A, C), angAt(C, A, B)],  /* at A, B, C */
+    area: Math.abs((B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0])) / 2,
+    perim: a + b + c,
+  };
+}
+function solveFig(spec) {
+  let f;
+  if (spec.kind === 'tri') {
+    if (spec.solver === 'SSS') { const [c, a, b] = spec.s3; f = triFromSides(c, a, b); }
+    else if (spec.solver === 'SAS') {
+      const [x, y] = spec.s2;
+      const b2 = x * x + y * y - 2 * x * y * Math.cos(spec.inc * DEG);
+      f = triFromSides(x, y, Math.sqrt(b2));
+    } else if (spec.solver === 'ASA') {
+      const [al, be] = spec.an, c = spec.s, ga = 180 - al - be;
+      const a = c * Math.sin(al * DEG) / Math.sin(ga * DEG);
+      const b = c * Math.sin(be * DEG) / Math.sin(ga * DEG);
+      f = triFromSides(c, a, b);
+    } else if (spec.solver === 'AAS') {
+      const [al, be] = spec.an, a = spec.s, ga = 180 - al - be;
+      const c = a * Math.sin(ga * DEG) / Math.sin(al * DEG);
+      const b = a * Math.sin(be * DEG) / Math.sin(al * DEG);
+      f = triFromSides(c, a, b);
+    } else { /* RHS */
+      const l = spec.leg, h = spec.hyp, m = Math.sqrt(h * h - l * l);
+      f = triFromSides(l, h, m);
+    }
+    f.kind = 'tri'; f.labels = ['A', 'B', 'C'];
+  } else { /* quad */
+    let w, h, th;
+    if (spec.type === 'square') { w = h = spec.side; th = 90; }
+    else if (spec.type === 'rect') { w = spec.w; h = spec.h; th = 90; }
+    else if (spec.type === 'rhombus') { w = h = spec.side; th = spec.ang; }
+    else { w = spec.w; h = spec.h; th = spec.ang; }
+    const u = h * Math.cos(th * DEG), v = h * Math.sin(th * DEG);
+    const A = [0, 0], B = [w, 0], C = [w + u, v], D = [u, v];
+    const sides = [Math.hypot(w, 0), Math.hypot(C[0] - B[0], C[1] - B[1]), Math.hypot(w, 0), Math.hypot(D[0], D[1])];
+    f = {
+      kind: 'quad', verts: [A, B, C, D], edgeSides: sides,
+      angles: [angAt(A, B, D), angAt(B, A, C), angAt(C, B, D), angAt(D, C, A)],
+      area: Math.abs(w * v), perim: 2 * (w + h), labels: null,
+    };
+  }
+  f.spec = spec;
+  return f;
+}
+
+function xformVerts(fig) {
+  let vs = fig.verts.map(v => [v[0], v[1]]);
+  const n = vs.length;
+  const cx = vs.reduce((s, v) => s + v[0], 0) / n, cy = vs.reduce((s, v) => s + v[1], 0) / n;
+  if (fig.pose && fig.pose.flip) vs = vs.map(([x, y]) => [2 * cx - x, y]);
+  if (fig.pose && fig.pose.rot) {
+    const r = fig.pose.rot * DEG, co = Math.cos(r), si = Math.sin(r);
+    vs = vs.map(([x, y]) => [cx + (x - cx) * co - (y - cy) * si, cy + (x - cx) * si + (y - cy) * co]);
+  }
+  return vs;
+}
+
+const PALETTE = [
+  { stroke: '#0284c7', fill: '#dbeafe', wedge: '#0ea5e9' },
+  { stroke: '#7c3aed', fill: '#ede9fe', wedge: '#a78bfa' },
+  { stroke: '#d97706', fill: '#fef3c7', wedge: '#f59e0b' },
+  { stroke: '#16a34a', fill: '#dcfce7', wedge: '#22c55e' },
+];
+
+/* Draw one or more solved figures into a single SVG (shared scale). */
+function drawShapes(figs, opts) {
+  opts = opts || {};
+  const vw = opts.vw || 420, vh = opts.vh || 280, m = opts.margin || 46;
+  const tfs = figs.map(f => xformVerts(f));
+  let xmin = 1e9, xmax = -1e9, ymin = 1e9, ymax = -1e9;
+  tfs.forEach(vs => vs.forEach(([x, y]) => {
+    xmin = Math.min(xmin, x); xmax = Math.max(xmax, x);
+    ymin = Math.min(ymin, y); ymax = Math.max(ymax, y);
+  }));
+  const k = Math.min((vw - 2 * m) / Math.max(xmax - xmin, 1e-6), (vh - 2 * m) / Math.max(ymax - ymin, 1e-6), 90);
+  const cx = (xmin + xmax) / 2, cy = (ymin + ymax) / 2;
+  const px = p => [vw / 2 + (p[0] - cx) * k, vh / 2 - (p[1] - cy) * k];
+  const figMarkup = fi => {
+    const fig = figs[fi];
+    let out = '';
+    const col = PALETTE[(opts.colorIndex !== undefined ? opts.colorIndex : fi) % PALETTE.length];
+    const vs = tfs[fi].map(px);
+    const n = vs.length;
+    const ctr = vs.reduce((s, v) => [s[0] + v[0] / n, s[1] + v[1] / n], [0, 0]);
+    /* polygon */
+    out += `<polygon points="${vs.map(v => v[0].toFixed(1) + ',' + v[1].toFixed(1)).join(' ')}"
+      fill="${col.fill}" fill-opacity=".85" stroke="${col.stroke}" stroke-width="2.6" stroke-linejoin="round"/>`;
+    /* angle wedges + labels */
+    if (opts.showAngles !== false) {
+      fig.angles.forEach((ang, i) => {
+        const V = vs[i], P = vs[(i - 1 + n) % n], Q = vs[(i + 1) % n];
+        const d1 = [(P[0] - V[0]), (P[1] - V[1])], d2 = [(Q[0] - V[0]), (Q[1] - V[1])];
+        const l1 = Math.hypot(d1[0], d1[1]) || 1, l2 = Math.hypot(d2[0], d2[1]) || 1;
+        const u1 = [d1[0] / l1, d1[1] / l1], u2 = [d2[0] / l2, d2[1] / l2];
+        let a1 = Math.atan2(u1[1], u1[0]), a2 = Math.atan2(u2[1], u2[0]);
+        let d = a2 - a1;
+        while (d <= -Math.PI) d += 2 * Math.PI;
+        while (d > Math.PI) d -= 2 * Math.PI;
+        const r = 13;
+        const p1 = [V[0] + r * u1[0], V[1] + r * u1[1]], p2 = [V[0] + r * u2[0], V[1] + r * u2[1]];
+        out += `<path d="M ${V[0]} ${V[1]} L ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A ${r} ${r} 0 0 ${d > 0 ? 1 : 0} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)} Z"
+          fill="${col.wedge}" fill-opacity=".35"/>`;
+        let bx = u1[0] + u2[0], by = u1[1] + u2[1];
+        const bl = Math.hypot(bx, by) || 1; bx /= bl; by /= bl;
+        out += `<text x="${(V[0] + 26 * bx).toFixed(1)}" y="${(V[1] + 26 * by + 3).toFixed(1)}"
+          font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">${F0(ang)}°</text>`;
+      });
+    }
+    /* side labels */
+    if (opts.showSides !== false) {
+      for (let i = 0; i < n; i++) {
+        const P = vs[i], Q = vs[(i + 1) % n];
+        const mx = (P[0] + Q[0]) / 2, my = (P[1] + Q[1]) / 2;
+        let nx = (Q[1] - P[1]), ny = -(Q[0] - P[0]);
+        const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+        if (nx * (mx - ctr[0]) + ny * (my - ctr[1]) < 0) { nx = -nx; ny = -ny; }
+        out += `<text x="${(mx + 15 * nx).toFixed(1)}" y="${(my + 15 * ny + 3.5).toFixed(1)}"
+          font-size="12" font-weight="700" fill="${col.stroke}" text-anchor="middle">${FV(fig.edgeSides[i])}</text>`;
+      }
+    }
+    /* vertex names (triangles) */
+    if (fig.kind === 'tri' && opts.showVerts !== false) {
+      fig.labels.forEach((nm, i) => {
+        const V = vs[i], P = vs[(i - 1 + n) % n], Q = vs[(i + 1) % n];
+        let bx = (P[0] - V[0]) + (Q[0] - V[0]), by = (P[1] - V[1]) + (Q[1] - V[1]);
+        const bl = Math.hypot(bx, by) || 1; bx /= bl; by /= bl;
+        out += `<text x="${(V[0] - 17 * bx).toFixed(1)}" y="${(V[1] - 17 * by + 4).toFixed(1)}"
+          font-size="13" font-weight="700" font-style="italic" fill="#0f172a" text-anchor="middle">${nm}</text>`;
+      });
+    }
+    return out;
+  };
+  if (opts.split) {
+    return figs.map((f2, fi) => `<svg viewBox="0 0 ${vw} ${vh}" xmlns="http://www.w3.org/2000/svg" role="img">${figMarkup(fi)}</svg>`);
+  }
+  return `<svg viewBox="0 0 ${vw} ${vh}" xmlns="http://www.w3.org/2000/svg" role="img">${figs.map((f2, fi) => figMarkup(fi)).join('')}</svg>`;
+}
+
+function figData(fig) {
+  return `Area ${F1(fig.area)} cm² · Perimeter ${F1(fig.perim)} cm`;
+}
+/* truth of one figure: rounded multisets */
+function figTruth(fig) {
+  return {
+    sides: fig.edgeSides.map(F1).sort().join('|'),
+    angles: fig.angles.map(F0).sort().join('|'),
+    area: F1(fig.area), perim: F1(fig.perim),
+  };
+}
+function condsBetween(f1, f2) {
+  const t1 = figTruth(f1), t2 = figTruth(f2);
+  return {
+    side: t1.sides === t2.sides,
+    ang: t1.angles === t2.angles,
+    area: t1.area === t2.area,
+    perim: t1.perim === t2.perim,
+  };
+}
+
+/* ---------- small hand-drawn diagrams ---------- */
+function critSVG(tag) {
+  const A = [28, 122], B = [172, 122], C = [100, 24];
+  const tri = `<polygon points="28,122 172,122 100,24" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>`;
+  const tick = (P, Q, m) => {
+    const mx = (P[0] + Q[0]) / 2, my = (P[1] + Q[1]) / 2;
+    let nx = (Q[1] - P[1]), ny = -(Q[0] - P[0]);
+    const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
+    let s = '';
+    for (let i = 0; i < m; i++) {
+      const o = (i - (m - 1) / 2) * 5;
+      const cx = mx + nx * o, cy = my + ny * o;
+      s += `<line x1="${(cx - 5 * -ny).toFixed(1)}" y1="${(cy - 5 * nx).toFixed(1)}" x2="${(cx + 5 * -ny).toFixed(1)}" y2="${(cy + 5 * nx).toFixed(1)}" stroke="#0284c7" stroke-width="2.4"/>`;
+    }
+    return s;
+  };
+  const arc = (V, P, Q, dbl) => {
+    let d1 = [P[0] - V[0], P[1] - V[1]], d2 = [Q[0] - V[0], Q[1] - V[1]];
+    const l1 = Math.hypot(d1[0], d1[1]) || 1, l2 = Math.hypot(d2[0], d2[1]) || 1;
+    const u1 = [d1[0] / l1, d1[1] / l1], u2 = [d2[0] / l2, d2[1] / l2];
+    let a1 = Math.atan2(u1[1], u1[0]), a2 = Math.atan2(u2[1], u2[0]);
+    let d = a2 - a1;
+    while (d <= -Math.PI) d += 2 * Math.PI;
+    while (d > Math.PI) d -= 2 * Math.PI;
+    let s = '';
+    (dbl ? [12, 17] : [13]).forEach(r => {
+      const p1 = [V[0] + r * u1[0], V[1] + r * u1[1]], p2 = [V[0] + r * u2[0], V[1] + r * u2[1]];
+      s += `<path d="M ${V[0]} ${V[1]} L ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A ${r} ${r} 0 0 ${d > 0 ? 1 : 0} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)} Z" fill="#d97706" fill-opacity=".3"/>`;
+    });
+    return s;
+  };
+  const right = (V, P, Q) => {
+    const u = [(P[0] - V[0]), (P[1] - V[1])], v = [(Q[0] - V[0]), (Q[1] - V[1])];
+    const lu = Math.hypot(u[0], u[1]) || 1, lv = Math.hypot(v[0], v[1]) || 1;
+    const U = [u[0] / lu * 12, u[1] / lu * 12], W = [v[0] / lv * 12, v[1] / lv * 12];
+    const p1 = [V[0] + U[0], V[1] + U[1]], p2 = [V[0] + U[0] + W[0], V[1] + U[1] + W[1]], p3 = [V[0] + W[0], V[1] + W[1]];
+    return `<path d="M ${p1[0]} ${p1[1]} L ${p2[0]} ${p2[1]} L ${p3[0]} ${p3[1]}" fill="none" stroke="#d97706" stroke-width="2"/>`;
+  };
+  let marks = '';
+  if (tag === 'SSS') marks = tick(A, B, 1) + tick(B, C, 2) + tick(C, A, 3);
+  if (tag === 'SAS') marks = tick(A, B, 2) + tick(B, C, 2) + arc(B, A, C);
+  if (tag === 'ASA') marks = tick(A, B, 2) + arc(A, B, C) + arc(B, A, C);
+  if (tag === 'AAS') marks = tick(B, C, 2) + arc(A, B, C, true) + arc(B, A, C, true);
+  if (tag === 'RHS') marks = right(A, B, C) + tick(B, C, 2) + tick(C, A, 1);
+  return `<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">${tri}${marks}</svg>`;
+}
+
+function ssaSVG() {
+  return `<svg viewBox="0 0 320 175" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="30,150 62.0,123.1 110,150" fill="#fde68a" fill-opacity=".75" stroke="#d97706" stroke-width="2"/>
+    <polygon points="30,150 91.9,98.1 110,150" fill="#dbeafe" fill-opacity=".8" stroke="#0284c7" stroke-width="2"/>
+    <line x1="30" y1="150" x2="285" y2="150" stroke="#334155" stroke-width="2"/>
+    <line x1="30" y1="150" x2="206" y2="2" stroke="#334155" stroke-width="2" stroke-dasharray="6 4"/>
+    <circle cx="110" cy="150" r="55" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <circle cx="62.0" cy="123.1" r="4" fill="#d97706"/>
+    <circle cx="91.9" cy="98.1" r="4" fill="#0284c7"/>
+    <circle cx="110" cy="150" r="4" fill="#7c3aed"/>
+    <text x="20" y="165" font-size="12" font-weight="700" fill="#334155">A</text>
+    <text x="114" y="165" font-size="12" font-weight="700" fill="#7c3aed">B (circle r = 5)</text>
+    <text x="196" y="14" font-size="12" font-weight="700" fill="#334155">40°</text>
+    <text x="56" y="112" font-size="11" font-weight="700" fill="#b45309">B₁</text>
+    <text x="96" y="90" font-size="11" font-weight="700" fill="#0369a1">B₂</text>
+    <text x="160" y="143" font-size="11" fill="#475569">two different triangles — same data!</text>
+  </svg>`;
+}
+function aaaSVG() {
+  return `<svg viewBox="0 0 260 160" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="30,133.3 210,133.3 120,13.3" fill="#dbeafe" fill-opacity=".7" stroke="#0284c7" stroke-width="2"/>
+    <polygon points="60,120 180,120 120,40" fill="#f59e0b" fill-opacity=".8" stroke="#d97706" stroke-width="2"/>
+    <text x="222" y="130" font-size="12" font-weight="700" fill="#0369a1">×1.5</text>
+    <text x="8" y="150" font-size="11" fill="#475569">same angles — different sizes</text>
+  </svg>`;
+}
+/* ============================================================
+   PART 4b — App: slides, navigation, i18n, quizzes, scoring
+   ============================================================ */
+const CONDS = [
+  { key: 'side', en: 'All corresponding sides are equal in length', id: 'Semua sisi bersesuaian sama panjang', short: { en: 'Sides', id: 'Sisi' } },
+  { key: 'ang', en: 'All corresponding angles are equal in size', id: 'Semua sudut bersesuaian sama besar', short: { en: 'Angles', id: 'Sudut' } },
+  { key: 'area', en: 'The areas are equal', id: 'Luas keduanya sama', short: { en: 'Area', id: 'Luas' } },
+  { key: 'perim', en: 'The perimeters are equal', id: 'Keliling keduanya sama', short: { en: 'Perimeter', id: 'Keliling' } },
+];
+const EX1_INSTR = {
+  en: '① Tick every condition below that is TRUE for the two figures (compare carefully!). ② Then decide: <b>Congruent</b> or <b>Not congruent</b>. ③ Press <b>Check</b> for the full explanation.',
+  id: '① Centang setiap syarat di bawah yang BENAR untuk kedua bangun (bandingkan dengan teliti!). ② Lalu tentukan: <b>Kongruen</b> atau <b>Tidak kongruen</b>. ③ Tekan <b>Periksa</b> untuk penjelasan lengkap.',
+};
+const CHECKB = { en: 'Check', id: 'Periksa' };
+const YES_B = { en: '✔ Congruent', id: '✔ Kongruen' };
+const NO_B = { en: '✘ Not congruent', id: '✘ Tidak kongruen' };
+
+const S = {
+  cur: 0,
+  ex1: {
+    qi: 0,
+    answers: EX1.map(() => ({ checks: [false, false, false, false], verdict: null, checked: false, ok: null })),
+  },
+  ex2: {
+    ri: 0,
+    answers: EX2.map(() => ({ pick: null })),
+  },
+  score: { ex1: 0, ex2: 0 },
+  demoK: 2,
+  refl: { stars: [0, 0, 0, 0], texts: ['', '', ''] },
+};
+
+function recomputeScore() {
+  S.score.ex1 = S.ex1.answers.reduce((n, a, i) => n + (a.checked && a.ok ? 1 : 0), 0);
+  S.score.ex2 = S.ex2.answers.reduce((n, a, i) => n + (a.pick !== null && EX2[i].opts[a.pick].ok ? 1 : 0), 0);
+  document.getElementById('scoreTxt').textContent = (S.score.ex1 + S.score.ex2) + ' / 24';
+}
+
+/* ---------- slide definitions ---------- */
+const SLIDES = [
+  { id: 'cover', icon: '🏠', title: { en: 'Cover', id: 'Sampul' }, render: renderCover },
+  { id: 'objectives', icon: '🎯', title: { en: 'Learning Objectives', id: 'Tujuan Pembelajaran' }, render: renderObjectives },
+  { id: 'apperception', icon: '💭', title: { en: 'Apperception', id: 'Apersepsi' }, render: renderApperception },
+  { id: 'definition', icon: '📐', title: { en: 'Definition of Congruence', id: 'Definisi Kongruen' }, render: renderDefinition },
+  { id: 'conditions', icon: '✅', title: { en: 'Conditions for Congruence', id: 'Syarat Kongruen' }, render: renderConditions },
+  { id: 'criteria', icon: '🔺', title: { en: 'Triangle Criteria', id: 'Kriteria Segitiga' }, render: renderCriteria },
+  { id: 'traps', icon: '⚠️', title: { en: 'Traps: Invalid Tests', id: 'Jebakan: Uji Tidak Sah' }, render: renderTraps },
+  { id: 'similarity', icon: '🔍', title: { en: 'Similarity & Scale Factor', id: 'Kesebangunan & Faktor Skala' }, render: renderSimilarity },
+  { id: 'versus', icon: '⚖️', title: { en: 'Congruent vs Similar', id: 'Kongruen vs Sebangun' }, render: renderVersus },
+  { id: 'hots', icon: '🧠', title: { en: 'HOTS Examples', id: 'Contoh HOTS' }, render: renderHOTS },
+  { id: 'ex1', icon: '📝', title: { en: 'Exercise 1 · Congruent or Not? (20)', id: 'Latihan 1 · Kongruen atau Tidak? (20)' }, render: renderEx1 },
+  { id: 'ex2', icon: '🧩', title: { en: 'Exercise 2 · Find the Congruent Twin', id: 'Latihan 2 · Cari Pasangan Kongruen' }, render: renderEx2 },
+  { id: 'conclusion', icon: '🎓', title: { en: 'Conclusion', id: 'Kesimpulan' }, render: renderConclusion },
+  { id: 'reflection', icon: '🪞', title: { en: 'Reflection', id: 'Refleksi' }, render: renderReflection },
+  { id: 'thanks', icon: '🙏', title: { en: 'Thank You', id: 'Terima Kasih' }, render: renderThanks },
+];
+
+function slideCard(inner, cls) {
+  return `<div class="slide"><div class="card ${cls || ''}">${inner}</div></div>`;
+}
+function figCardHTML(spec, name, colorIndex) {
+  const fig = solveFig(spec);
+  return `<div class="figcard">
+    <div class="figname"><span class="pill" style="background:${PALETTE[colorIndex % 4].stroke};color:#fff;">${T(name)}</span></div>
+    ${drawShapes([fig], { colorIndex: colorIndex })}
+    <div class="figdata">${figData(fig)}</div>
+  </div>`;
+}
+/* two figures, each in its own card, but with a SHARED scale so visual sizes are comparable */
+function figPairHTML(specs, names) {
+  const figs = specs.map(solveFig);
+  const svgs = drawShapes(figs, { split: true });
+  return figs.map((fig, j) => `
+    <div class="figcard">
+      <div class="figname"><span class="pill" style="background:${PALETTE[j % 4].stroke};color:#fff;">${T(names[j])}</span></div>
+      ${svgs[j]}
+      <div class="figdata">${figData(fig)}</div>
+    </div>`).join('');
+}
+
+/* ---------- 1 · cover ---------- */
+function renderCover() {
+  const c = CONTENT.cover;
+  return slideCard(`
+    <div class="cover-shapes"><svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="80,120 260,120 170,20" fill="none" stroke="#f59e0b" stroke-width="2.5" opacity=".8"/>
+      <polygon points="330,120 510,120 420,20" fill="none" stroke="#f59e0b" stroke-width="2.5" opacity=".45" stroke-dasharray="7 5"/>
+      <rect x="640" y="60" width="110" height="110" fill="none" stroke="#38bdf8" stroke-width="2.5" opacity=".8"/>
+      <rect x="640" y="60" width="66" height="66" fill="#38bdf8" fill-opacity=".15" stroke="#38bdf8" stroke-width="2" opacity=".5"/>
+      <polygon points="120,560 320,560 220,420" fill="#f59e0b" fill-opacity=".12" stroke="#f59e0b" stroke-width="2" opacity=".6"/>
+      <polygon points="380,560 480,485 430,415 330,490" fill="none" stroke="#a78bfa" stroke-width="2.2" opacity=".7"/>
+    </svg></div>
+    <div class="cover-inner">
+      <span class="kicker">${T(c.kicker)}</span>
+      <h1 class="title">${T(c.title)}</h1>
+      <p class="subtitle">${T(c.subtitle)}</p>
+      <div class="cover-meta">${c.chips.map(x => `<span class="chip">${T(x)}</span>`).join('')}</div>
+      <button class="start-btn" id="startBtn">${T(c.start)}</button>
+      <p class="small" style="color:#c7d2fe;margin-top:18px;">${T(c.hint)}</p>
+    </div>`, 'cover-card');
+}
+
+/* ---------- 2 · objectives ---------- */
+function renderObjectives() {
+  const c = CONTENT.objectives;
+  return slideCard(`
+    <span class="kicker">${T(c.kicker)}</span>
+    <h2 class="slide-title">${T(c.title)}</h2>
+    <p class="lead">${T(c.lead)}</p>
+    <div class="obj-list">
+      ${c.items.map((it, i) => `<div class="obj"><span class="badge">${i + 1}</span><p>${T(it)}</p></div>`).join('')}
+    </div>
+    <div class="box box-violet mt"><p>${T(c.cambridge)}</p></div>`);
+}
+
+/* ---------- 3 · apperception ---------- */
+function renderApperception() {
+  const c = CONTENT.apperception;
+  return slideCard(`
+    <span class="kicker">${T(c.kicker)}</span>
+    <h2 class="slide-title">${T(c.title)}</h2>
+    <p class="lead">${T(c.lead)}</p>
+    <div class="grid-2 mt">
+      ${c.cards.map((cd, i) => `
+        <div class="aper-card" data-aper="${i}">
+          <div style="display:flex;gap:12px;align-items:flex-start;">
+            <span class="aper-emoji">${cd.emoji}</span>
+            <div style="flex:1;">
+              <div class="aper-q">${T(cd.q)}</div>
+              <div class="aper-ans">${T(cd.a)}</div>
+            </div>
+          </div>
+        </div>`).join('')}
+    </div>
+    <div class="box box-accent mt"><p>${T(c.keyq)}</p></div>`);
+}
+
+/* ---------- 4 · definition ---------- */
+function renderDefinition() {
+  const c = CONTENT.definition;
+  const demo = [solveFig({ kind: 'tri', solver: 'SSS', s3: [3, 4, 5], pose: { rot: 6 } }),
+                solveFig({ kind: 'tri', solver: 'SSS', s3: [3, 4, 5], pose: { rot: -10, flip: true } })];
+  demo[1].labels = ['P', 'Q', 'R'];
+  demo[1].verts = demo[1].verts.map(v => [v[0] + 3.8, v[1] + 0.2]);
+  return slideCard(`
+    <span class="kicker">${T(c.kicker)}</span>
+    <h2 class="slide-title">${T(c.title)}</h2>
+    <div class="grid-2 mt" style="align-items:stretch;">
+      <div class="box box-accent">
+        <h4>${T(c.defbox.h)}</h4>
+        <p>${T(c.defbox.p1)}</p>
+        <p>${T(c.defbox.p2)}</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="figcard" style="flex:none;">
+          <div class="figname"><span class="pill">△ABC</span><span class="pill" style="background:#7c3aed;color:#fff;">△PQR</span>
+            <span class="badge" style="background:var(--good);margin-left:auto;">≅</span></div>
+          ${drawShapes(demo)}
+          <div class="figcap">${LANG.cur === 'en' ? 'Flipped and turned — still congruent: all sides 3, 4, 5 cm.' : 'Dicerminkan dan diputar — tetap kongruen: semua sisi 3, 4, 5 cm.'}</div>
+        </div>
+        <div class="box">
+          <h4>${T(c.pairTitle)}</h4>
+          <p>${T(c.pairP)}</p>
+        </div>
+      </div>
+    </div>
+    <div class="grid-2 mt">
+      <div class="box box-good">
+        <h4>${T(c.ignoreTitle)}</h4>
+        ${c.ignoreItems.map(x => `<p>↔ ${T(x)}</p>`).join('')}
+      </div>
+      <div class="box box-accent">
+        <h4>${T(c.keepTitle)}</h4>
+        ${c.keepItems.map(x => `<p>🔒 ${T(x)}</p>`).join('')}
+      </div>
+    </div>
+    <div class="box mt"><h4>${T(c.realTitle)}</h4><p>${T(c.realP)}</p></div>`);
+}
+
+/* ---------- 5 · conditions ---------- */
+function renderConditions() {
+  const c = CONTENT.conditions;
+  return slideCard(`
+    <span class="kicker">${T(c.kicker)}</span>
+    <h2 class="slide-title">${T(c.title)}</h2>
+    <p class="lead">${T(c.lead)}</p>
+    <div class="grid-2 mt">
+      ${c.conds.map(cd => `
+        <div class="box ${cd.n <= 2 ? 'box-accent' : ''}">
+          <h4><span class="badge">${cd.n}</span> ${T(cd.t)}</h4>
+          <p>${T(cd.s)}</p>
+        </div>`).join('')}
+    </div>
+    <div class="box box-warn mt">
+      <h4>${T(c.warn.h)}</h4>
+      <p>${T(c.warn.p1)}</p>
+      <p>${T(c.warn.p2)}</p>
+    </div>
+    <h3>${T(c.howTitle)}</h3>
+    <div class="grid-4" style="grid-template-columns:repeat(4,1fr);">
+      ${c.how.map((h, i) => `<div class="box"><h4><span class="badge" style="background:var(--accent);">${i + 1}</span></h4><p>${T(h)}</p></div>`).join('')}
+    </div>
+    <p class="small muted mt">${T(c.circleNote)}</p>`);
+}
+
+/* ---------- 6 · triangle criteria ---------- */
+function renderCriteria() {
+  const c = CONTENT.criteria;
+  return slideCard(`
+    <span class="kicker">${T(c.kicker)}</span>
+    <h2 class="slide-title">${T(c.title)}</h2>
+    <p class="lead">${T(c.lead)}</p>
+    <div class="crit-grid mt" style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;">
+      ${c.cards.map(cd => `
+        <div class="crit-card">
+          <span class="crit-tag">${cd.tag}</span>
+          ${critSVG(cd.tag)}
+          <h4>${T(cd.name)}</h4>
+          <p>${T(cd.p)}</p>
+          <p class="small muted">${T(cd.ex)}</p>
+        </div>`).join('')}
+    </div>
+    <div class="box box-accent mt"><p>${T(c.note)}</p></div>`);
+}
+
+/* ---------- 7 · traps ---------- */
+function renderTraps() {
+  const c = CONTENT.traps;
+  return slideCard(`
+    <span class="kicker">${T(c.kicker)}</span>
+    <h2 class="slide-title">${T(c.title)}</h2>
+    <div class="grid-2 mt">
+      <div class="box box-warn">
+        <h4>${T(c.t1.h)}</h4>
+        <p>${T(c.t1.p)}</p>
+        ${aaaSVG()}
+      </div>
+      <div class="box box-warn">
+        <h4>${T(c.t2.h)}</h4>
+        <p>${T(c.t2.p)}</p>
+        ${ssaSVG()}
+      </div>
+    </div>
+    <div class="grid-2 mt">
+      <div class="box box-warn"><h4>${T(c.t3.h)}</h4><p>${T(c.t3.p)}</p></div>
+      <div class="box box-warn"><h4>${T(c.t4.h)}</h4><p>${T(c.t4.p)}</p></div>
+    </div>
+    <div class="box box-good mt"><p>${T(c.safe)}</p></div>`);
+}
+
+/* ---------- 8 · similarity ---------- */
+function renderSimilarity() {
+  const c = CONTENT.similarity;
+  return slideCard(`
+    <span class="kicker">${T(c.kicker)}</span>
+    <h2 class="slide-title">${T(c.title)}</h2>
+    <div class="grid-2 mt">
+      <div class="box box-accent">
+        <h4>${T(c.defbox.h)}</h4>
+        <p>${T(c.defbox.p1)}</p>
+        <p>${T(c.kdef)}</p>
+      </div>
+      <div>
+        <h4 style="margin-top:0;">${T(c.demoTitle)}</h4>
+        <div id="demoBox"></div>
+        <div class="slider-wrap">
+          <input type="range" id="demoSlider" min="0.5" max="3" step="0.5" value="${S.demoK}">
+          <span class="demo-val" id="demoVal">k = ${S.demoK}</span>
+          <span class="small muted">${T(c.demoNote)}</span>
+        </div>
+      </div>
+    </div>
+    <h3>${T(c.workedTitle)}</h3>
+    <div class="box">
+      ${c.worked.map(w => `<p>▸ ${T(w)}</p>`).join('')}
+    </div>
+    <div class="grid-4 mt">
+      ${c.facts.map(f => `<div class="box box-violet center"><p style="font-weight:700;">${T(f)}</p></div>`).join('')}
+    </div>
+    <div class="box mt"><h4>${T(c.realTitle)}</h4><p>${T(c.realP)}</p></div>`);
+}
+function renderDemo() {
+  const box = document.getElementById('demoBox');
+  const ref = solveFig({ kind: 'tri', solver: 'SSS', s3: [4, 5, 6], pose: { rot: 0 } });
+  const k = S.demoK;
+  const img = JSON.parse(JSON.stringify(ref));
+  img.verts = img.verts.map(v => [v[0] * k, v[1] * k]);
+  img.edgeSides = img.edgeSides.map(s => s * k);
+  img.perim = ref.perim * k;
+  img.area = ref.area * k * k;
+  const obj = LANG.cur === 'en' ? 'Object' : 'Benda asal';
+  const ima = LANG.cur === 'en' ? 'Image' : 'Bayangan';
+  box.innerHTML = `
+    ${drawShapes([ref, img])}
+    <div class="figdata" style="text-align:center;">
+      <span style="color:#0284c7;font-weight:700;">${obj}: 4, 5, 6 · area ${F1(ref.area)} cm²</span> →
+      <span style="color:#7c3aed;font-weight:700;">${ima}: ${F1(4 * k)}, ${F1(5 * k)}, ${F1(6 * k)} · area ${F1(ref.area * k * k)} cm² (= ${F1(ref.area)} × k²)</span>
+    </div>`;
+  document.getElementById('demoVal').textContent = 'k = ' + S.demoK;
+}
+
+/* ---------- 9 · versus ---------- */
+function renderVersus() {
+  const c = CONTENT.versus;
+  return slideCard(`
+    <span class="kicker">${T(c.kicker)}</span>
+    <h2 class="slide-title">${T(c.title)}</h2>
+    <div class="tbl-wrap mt">
+      <table class="cmp">
+        <tr><th>${T(c.header)}</th><th>${T(c.col1)}</th><th>${T(c.col2)}</th></tr>
+        ${c.rows.map(r => `<tr><td>${T(r.a)}</td><td>${T(r.b)}</td><td>${T(r.c)}</td></tr>`).join('')}
+      </table>
+    </div>
+    <div class="box box-violet mt"><p>${T(c.bridge)}</p></div>`);
+}
+
+/* ---------- 10 · HOTS ---------- */
+function renderHOTS() {
+  return slideCard(`
+    <span class="kicker">${LANG.cur === 'en' ? 'Deep Thinking · HOTS with Reasons' : 'Berpikir Tingkat Tinggi · HOTS dengan Alasan'}</span>
+    <h2 class="slide-title">${LANG.cur === 'en' ? 'Are they congruent? Defend your answer!' : 'Kongruen atau bukan? Pembela jawabanmu!'}</h2>
+    <p class="lead">${LANG.cur === 'en' ? 'Four tricky pairs. First decide for yourself, then tap “Show reasoning” and compare with the full explanation.' : 'Empat pasangan yang menipu. Tentukan dulu pendapatmu, lalu ketuk “Tampilkan alasan” dan bandingkan dengan penjelasan lengkapnya.'}</p>
+    ${HOTS.map((h, i) => `
+      <div class="hots-card">
+        <div class="hots-head"><span class="hots-tag">HOTS ${i + 1}</span><b>${T(h.t).replace(/^HOTS \d+ · /, LANG.cur === 'en' ? '' : '')}</b></div>
+        <div class="figrow">
+          ${figPairHTML(h.f, h.f.map(sp => sp.name))}
+        </div>
+        <p class="lead" style="font-weight:600;">${T(h.q)}</p>
+        <button class="reveal-btn" data-hots="${i}">${LANG.cur === 'en' ? '💡 Show reasoning' : '💡 Tampilkan alasan'}</button>
+        <div class="reason" id="reason${i}">
+          <div class="verdict-line ${h.v === 'YES' ? 'yes' : 'no'}">${h.v === 'YES' ? (LANG.cur === 'en' ? '✔ YES — congruent' : '✔ YA — kongruen') : (LANG.cur === 'en' ? '✘ NO — not congruent' : '✘ TIDAK — tidak kongruen')}</div>
+          <p>${T(h.why)}</p>
+        </div>
+      </div>`).join('')}`);
+}
+
+/* ---------- 11 · exercise 1 ---------- */
+function renderEx1() {
+  const qi = S.ex1.qi, q = EX1[qi], a = S.ex1.answers[qi];
+  const done = S.ex1.answers.filter(x => x.checked).length;
+  const figs = q.f.map(solveFig);
+  const conds = condsBetween(figs[0], figs[1]);
+  return slideCard(`
+    <div class="q-head">
+      <span class="q-num">${LANG.cur === 'en' ? 'Question' : 'Soal'} ${qi + 1} / ${EX1.length}</span>
+      <span class="pill">🏆 ${done}/${EX1.length} ${LANG.cur === 'en' ? 'answered' : 'dijawab'}</span>
+    </div>
+    <p class="lead" style="font-weight:600;">${T(q.ctx)}</p>
+    <div class="figrow mt">
+      ${figPairHTML(q.f, [{ en: 'Figure P', id: 'Bangun P' }, { en: 'Figure Q', id: 'Bangun Q' }])}
+    </div>
+    <p class="cond-instr mt">${T(EX1_INSTR)}</p>
+    <div class="cond-list">
+      ${CONDS.map((cd, i) => `
+        <label class="cond ${a.checks[i] ? 'on' : ''} ${a.checked ? (a.checks[i] === conds[cd.key] ? 'lock-ok' : 'lock-bad') + ' locked' : ''}">
+          <input type="checkbox" data-ci="${i}" ${a.checks[i] ? 'checked' : ''} ${a.checked ? 'disabled' : ''}>
+          <span class="cond-txt">${T(cd)}</span>
+        </label>`).join('')}
+    </div>
+    <div class="verdict">
+      <button class="vbtn v-yes ${a.verdict === 'C' ? 'sel-yes' : ''} ${a.checked ? (q.ans === 'C' ? 'vright' : 'vwrong') : ''}" data-v="C" ${a.checked ? 'disabled' : ''}>${T(YES_B)}</button>
+      <button class="vbtn v-no ${a.verdict === 'N' ? 'sel-no' : ''} ${a.checked ? (q.ans === 'N' ? 'vright' : 'vwrong') : ''}" data-v="N" ${a.checked ? 'disabled' : ''}>${T(NO_B)}</button>
+      <button class="checkbtn" id="ex1Check" ${a.checked || a.verdict === null ? 'disabled' : ''}>${T(CHECKB)}</button>
+    </div>
+    <div class="fb ${a.checked ? 'show ' + (a.ok ? 'good' : 'bad') : ''}" id="ex1Fb">${a.checked ? ex1FeedbackHTML(q, a, conds) : ''}</div>
+    <div class="qnav">
+      <button class="checkbtn" id="qPrev" style="background:#64748b;" ${qi === 0 ? 'disabled' : ''}>←</button>
+      <div class="qdots">${EX1.map((_, i) => {
+        const st = S.ex1.answers[i];
+        return `<button class="qd ${i === qi ? 'cur' : ''} ${st.checked ? (st.ok ? 'ok' : 'no') : ''}" data-qi="${i}">${i + 1}</button>`;
+      }).join('')}</div>
+      <button class="checkbtn" id="qNext" style="background:#64748b;" ${qi === EX1.length - 1 ? 'disabled' : ''}>→</button>
+    </div>`);
+}
+function ex1FeedbackHTML(q, a, conds) {
+  const condLines = CONDS.map(cd => {
+    const truth = conds[cd.key];
+    const ticked = a.checks[CONDS.indexOf(cd)];
+    const mark = ticked === truth ? '✅' : '❌';
+    return `${mark} <b>${T(cd.short)}</b>: ${truth ? (LANG.cur === 'en' ? 'TRUE' : 'BENAR') : (LANG.cur === 'en' ? 'FALSE' : 'SALAH')} — ${LANG.cur === 'en' ? 'you' : 'kamu'} ${ticked ? (LANG.cur === 'en' ? 'ticked' : 'mencentang') : (LANG.cur === 'en' ? 'did not tick' : 'tidak mencentang')}`;
+  }).join(' &nbsp;·&nbsp; ');
+  const nOk = CONDS.filter(cd => a.checks[CONDS.indexOf(cd)] === conds[cd.key]).length;
+  const title = a.ok
+    ? `🎉 ${LANG.cur === 'en' ? 'Correct! +1 point' : 'Tepat! +1 poin'}`
+    : `💪 ${LANG.cur === 'en' ? 'Not yet — the correct answer is:' : 'Belum tepat — jawaban yang benar:'} ${q.ans === 'C' ? T(YES_B) : T(NO_B)}`;
+  return `<div class="fb-title">${title} <span class="pill">${LANG.cur === 'en' ? 'Criterion' : 'Kriteria'}: ${T(q.crit)}</span></div>
+    <p><b>${LANG.cur === 'en' ? 'Conditions (true?) vs your ticks:' : 'Syarat (benar?) vs centanganmu:'}</b><br>${condLines}</p>
+    <p class="small muted">${LANG.cur === 'en' ? 'Conditions identified correctly: ' : 'Syarat teridentifikasi dengan benar: '}${nOk}/4</p>
+    <p>${T(q.why)}</p>`;
+}
+function bindEx1(card) {
+  const qi = S.ex1.qi, a = S.ex1.answers[qi];
+  card.querySelectorAll('.cond input').forEach(inp => {
+    inp.addEventListener('change', e => {
+      if (a.checked) return;
+      a.checks[+e.target.dataset.ci] = e.target.checked;
+      e.target.closest('.cond').classList.toggle('on', e.target.checked);
+    });
+  });
+  card.querySelectorAll('.vbtn').forEach(b => b.addEventListener('click', () => {
+    if (a.checked) return;
+    a.verdict = b.dataset.v;
+    card.querySelectorAll('.vbtn').forEach(x => x.classList.remove('sel-yes', 'sel-no'));
+    b.classList.add(b.dataset.v === 'C' ? 'sel-yes' : 'sel-no');
+    document.getElementById('ex1Check').disabled = false;
+  }));
+  const chk = card.querySelector('#ex1Check');
+  if (chk) chk.addEventListener('click', () => {
+    if (a.checked || a.verdict === null) return;
+    const figs = EX1[qi].f.map(solveFig);
+    const conds = condsBetween(figs[0], figs[1]);
+    a.checked = true;
+    a.ok = a.verdict === EX1[qi].ans;
+    recomputeScore();
+    rerender();
+  });
+  const prev = card.querySelector('#qPrev'), next = card.querySelector('#qNext');
+  if (prev) prev.addEventListener('click', () => { if (S.ex1.qi > 0) { S.ex1.qi--; rerender(); } });
+  if (next) next.addEventListener('click', () => { if (S.ex1.qi < EX1.length - 1) { S.ex1.qi++; rerender(); } });
+  card.querySelectorAll('.qd').forEach(d => d.addEventListener('click', () => { S.ex1.qi = +d.dataset.qi; rerender(); }));
+}
+
+/* ---------- 12 · exercise 2 ---------- */
+function renderEx2() {
+  const ri = S.ex2.ri, r = EX2[ri], a = S.ex2.answers[ri];
+  const revealed = a.pick !== null;
+  const done = S.ex2.answers.filter(x => x.pick !== null).length;
+  const letters = ['A', 'B', 'C', 'D'];
+  return slideCard(`
+    <div class="q-head">
+      <span class="q-num">${LANG.cur === 'en' ? 'Round' : 'Ronde'} ${ri + 1} / ${EX2.length}</span>
+      <span class="pill">🏆 ${done}/${EX2.length} ${LANG.cur === 'en' ? 'answered' : 'dijawab'}</span>
+    </div>
+    <p class="lead" style="font-weight:600;">${T(r.ctx)}</p>
+    <p class="cond-instr">${LANG.cur === 'en'
+      ? 'Only ONE figure below is congruent to the reference. Compare sides, angles, area and perimeter — then tap your choice.'
+      : 'Hanya SATU bangun di bawah yang kongruen dengan bangun acuan. Bandingkan sisi, sudut, luas, dan keliling — lalu ketuk pilihanmu.'}</p>
+    <div class="figrow">
+      <div>${figCardHTML(r.ref, r.ref.name, 0)}</div>
+      <div class="box box-accent" style="display:flex;flex-direction:column;justify-content:center;">
+        <h4 style="margin-top:0;">${LANG.cur === 'en' ? '🎯 Mission' : '🎯 Misi'}</h4>
+        <p>${LANG.cur === 'en' ? 'Find the congruent twin among A, B, C and D. Beware of the traps: a similar enlargement, same-area rectangles, same-side quadrilaterals with different angles.' : 'Temukan pasangan kongruen di antara A, B, C, dan D. Waspadai jebakan: perbesaran sebangun, persegi panjang berluas sama, segiempat bersisi sama dengan sudut berbeda.'}</p>
+      </div>
+    </div>
+    <div class="opt-grid">
+      ${r.opts.map((o, i) => {
+        let cls = '';
+        if (revealed) {
+          if (o.ok) cls = 'correct';
+          else if (a.pick === i) cls = 'wrong';
+          cls += ' revealed';
+        }
+        return `<div class="opt ${cls}" data-oi="${i}">
+          <span class="opt-letter">${letters[i]}</span>
+          ${drawShapes([solveFig(o.spec)], { colorIndex: o.ok ? 3 : (revealed && a.pick === i ? 2 : 0) })}
+          <div class="opt-note">${T(o.note)}</div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="fb ${revealed ? 'show ' + (r.opts[a.pick].ok ? 'good' : 'bad') : ''}">
+      ${revealed ? `<div class="fb-title">${r.opts[a.pick].ok
+        ? `🎉 ${LANG.cur === 'en' ? 'Correct! +1 point' : 'Tepat! +1 poin'}`
+        : `💪 ${LANG.cur === 'en' ? 'Not quite — the congruent twin is' : 'Belum tepat — pasangan kongruennya adalah'} ${letters[r.opts.findIndex(o => o.ok)]}`}</div>
+      <p>${T(r.opts[a.pick].note)}</p>` : ''}
+    </div>
+    <div class="qnav">
+      <button class="checkbtn" id="rPrev" style="background:#64748b;" ${ri === 0 ? 'disabled' : ''}>←</button>
+      <div class="qdots">${EX2.map((_, i) => {
+        const st = S.ex2.answers[i];
+        return `<button class="qd ${i === ri ? 'cur' : ''} ${st.pick !== null ? (EX2[i].opts[st.pick].ok ? 'ok' : 'no') : ''}" data-ri="${i}">${i + 1}</button>`;
+      }).join('')}</div>
+      <button class="checkbtn" id="rNext" style="background:#64748b;" ${ri === EX2.length - 1 ? 'disabled' : ''}>→</button>
+    </div>`);
+}
+function bindEx2(card) {
+  const ri = S.ex2.ri, a = S.ex2.answers[ri];
+  card.querySelectorAll('.opt').forEach(o => o.addEventListener('click', () => {
+    if (a.pick !== null) return;
+    a.pick = +o.dataset.oi;
+    recomputeScore();
+    rerender();
+  }));
+  const prev = card.querySelector('#rPrev'), next = card.querySelector('#rNext');
+  if (prev) prev.addEventListener('click', () => { if (S.ex2.ri > 0) { S.ex2.ri--; rerender(); } });
+  if (next) next.addEventListener('click', () => { if (S.ex2.ri < EX2.length - 1) { S.ex2.ri++; rerender(); } });
+  card.querySelectorAll('.qd').forEach(d => d.addEventListener('click', () => { S.ex2.ri = +d.dataset.ri; rerender(); }));
+}
+
+/* ---------- 13 · conclusion ---------- */
+function renderConclusion() {
+  const c = CONTENT.conclusion;
+  return slideCard(`
+    <span class="kicker">${T(c.kicker)}</span>
+    <h2 class="slide-title">${T(c.title)}</h2>
+    <div class="grid-2 mt">
+      ${c.items.map(it => `<div class="box"><p><span class="badge" style="background:var(--accent);">${it.n}</span>&nbsp; ${T(it)}</p></div>`).join('')}
+    </div>
+    <div class="grid-3 mt">
+      <div class="box box-good center"><p style="font-size:1.4rem;font-weight:800;">≅</p><p class="small">${LANG.cur === 'en' ? 'congruent — same shape &amp; size' : 'kongruen — bentuk &amp; ukuran sama'}</p></div>
+      <div class="box box-violet center"><p style="font-size:1.4rem;font-weight:800;">~</p><p class="small">${LANG.cur === 'en' ? 'similar — same shape, size × k' : 'sebangun — bentuk sama, ukuran × k'}</p></div>
+      <div class="box box-accent center"><p style="font-size:1.05rem;font-weight:800;">SSS · SAS · ASA<br>AAS · RHS</p><p class="small">${LANG.cur === 'en' ? 'the only valid shortcuts (triangles)' : 'satu-satunya jalan pintas sah (segitiga)'}</p></div>
+    </div>`);
+}
+
+/* ---------- 14 · reflection ---------- */
+function renderReflection() {
+  const c = CONTENT.reflection;
+  return slideCard(`
+    <span class="kicker">${T(c.kicker)}</span>
+    <h2 class="slide-title">${T(c.title)}</h2>
+    <p class="lead">${T(c.rateLead)}</p>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      ${c.rates.map((r, i) => `
+        <div class="rate-row">
+          <p>${T(r)}</p>
+          <div class="stars" data-ri="${i}">
+            ${[1, 2, 3, 4, 5].map(v => `<button class="star ${S.refl.stars[i] >= v ? 'on' : ''}" data-v="${v}" aria-label="${v}">★</button>`).join('')}
+          </div>
+        </div>`).join('')}
+    </div>
+    <h3>${T(c.q321)}</h3>
+    ${c.prompts.map((p, i) => `
+      <div class="mt" style="margin-top:10px;">
+        <p class="cond-txt" style="margin:0 0 5px;">${T(p.label)}</p>
+        <textarea class="r-input" rows="2" data-ti="${i}" placeholder="${T(p.ph)}">${S.refl.texts[i]}</textarea>
+      </div>`).join('')}
+    <div class="mt" style="margin-top:14px;display:flex;gap:12px;align-items:center;">
+      <button class="dl-btn" id="reflDl">${T(c.download)}</button>
+      <span class="small muted" id="reflMsg"></span>
+    </div>`);
+}
+function bindReflection(card) {
+  card.querySelectorAll('.stars').forEach(wrap => {
+    wrap.querySelectorAll('.star').forEach(st => st.addEventListener('click', () => {
+      S.refl.stars[+wrap.dataset.ri] = +st.dataset.v;
+      rerender();
+    }));
+  });
+  card.querySelectorAll('textarea').forEach(t => t.addEventListener('input', () => {
+    S.refl.texts[+t.dataset.ti] = t.value;
+  }));
+  const dl = card.querySelector('#reflDl');
+  if (dl) dl.addEventListener('click', () => {
+    const L = LANG.cur;
+    const lines = [];
+    lines.push('Reflection — Congruence & Similarity / Refleksi — Kongruen & Kesebangunan (Grade 8 / Kelas 8)');
+    lines.push('Date / Tanggal: ' + new Date().toLocaleString());
+    lines.push('');
+    CONTENT.reflection.rates.forEach((r, i) => {
+      lines.push(`[${S.refl.stars[i]}/5] ${r.en} / ${r.id}`);
+    });
+    lines.push('');
+    CONTENT.reflection.prompts.forEach((p, i) => {
+      lines.push((L === 'en' ? p.label.en : p.label.id) + ' / ' + (L === 'en' ? p.label.id : p.label.en) + ':');
+      lines.push('  ' + (S.refl.texts[i] || '-'));
+      lines.push('');
+    });
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+    const a2 = document.createElement('a');
+    a2.href = URL.createObjectURL(blob);
+    a2.download = 'reflection-grade8.txt';
+    a2.click();
+    URL.revokeObjectURL(a2.href);
+    const msg = document.getElementById('reflMsg');
+    if (msg) msg.textContent = T(CONTENT.reflection.saved);
+  });
+}
+
+/* ---------- 15 · thanks ---------- */
+function renderThanks() {
+  const c = CONTENT.thanks;
+  return slideCard(`
+    <div class="cover-inner center" style="padding:30px 0;">
+      <div style="font-size:3.4rem;">🙏</div>
+      <h1 class="title">${T(c.title)}</h1>
+      <p class="subtitle" style="max-width:640px;">${T(c.p1)}</p>
+      <div class="cover-meta">${c.chips.map(x => `<span class="chip" style="background:var(--accent-soft);color:var(--accent);">${T(x)}</span>`).join('')}</div>
+      <div class="box box-accent mt" style="max-width:720px;text-align:left;"><p>${T(c.home)}</p></div>
+      <p class="lead mt">${T(c.bye)}</p>
+      <p class="small muted" style="margin-top:24px;">${LANG.cur === 'en'
+        ? 'Final score: ' + (S.score.ex1 + S.score.ex2) + ' / 24 — redo the exercises anytime to improve it!'
+        : 'Skor akhir: ' + (S.score.ex1 + S.score.ex2) + ' / 24 — ulangi latihannya kapan saja untuk memperbaikinya!'}</p>
+    </div>`);
+}
+
+/* ---------- navigation & shell ---------- */
+const deck = document.getElementById('deck');
+function rerender() {
+  const s = SLIDES[S.cur];
+  deck.innerHTML = s.render();
+  deck.querySelector('.slide').classList.add('active');
+  const card = deck.querySelector('.card');
+  if (S.cur === 0) {
+    const b = document.getElementById('startBtn');
+    if (b) b.addEventListener('click', () => go(1));
+  }
+  if (S.cur === 2) card.querySelectorAll('.aper-card').forEach(c2 =>
+    c2.addEventListener('click', () => c2.querySelector('.aper-ans').classList.toggle('show')));
+  if (S.cur === 7) {
+    renderDemo();
+    const sl = document.getElementById('demoSlider');
+    sl.addEventListener('input', () => { S.demoK = +sl.value; renderDemo(); });
+  }
+  if (S.cur === 9) card.querySelectorAll('.reveal-btn').forEach(b =>
+    b.addEventListener('click', () => document.getElementById('reason' + b.dataset.hots).classList.toggle('show')));
+  if (S.cur === 10) bindEx1(card);
+  if (S.cur === 11) bindEx2(card);
+  if (S.cur === 13) bindReflection(card);
+  /* shell */
+  document.getElementById('bar').style.width = ((S.cur + 1) / SLIDES.length * 100) + '%';
+  document.getElementById('counter').textContent = (S.cur + 1) + ' / ' + SLIDES.length;
+  document.getElementById('prevBtn').disabled = S.cur === 0;
+  document.getElementById('nextBtn').disabled = S.cur === SLIDES.length - 1;
+  buildMenu();
+}
+function go(i) {
+  S.cur = Math.max(0, Math.min(SLIDES.length - 1, i));
+  rerender();
+  deck.querySelector('.card').scrollTop = 0;
+}
+function buildMenu() {
+  document.getElementById('menuList').innerHTML = SLIDES.map((s, i) =>
+    `<button class="menu-item ${i === S.cur ? 'active' : ''}" data-i="${i}">
+       <span class="menu-num">${i + 1}</span><span>${s.icon} ${T(s.title)}</span></button>`).join('');
+}
+function applyShell() {
+  document.getElementById('brandTxt').textContent = T(UI.brand);
+  document.getElementById('prevTxt').textContent = T(UI.back);
+  document.getElementById('nextTxt').textContent = T(UI.next);
+  document.getElementById('menuTitle').textContent = T(UI.menuTitle);
+  document.getElementById('langBtn').textContent = T(UI.langBtnEn);
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => go(S.cur - 1));
+document.getElementById('nextBtn').addEventListener('click', () => go(S.cur + 1));
+document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('menu').classList.add('open'));
+document.getElementById('menuClose').addEventListener('click', () => document.getElementById('menu').classList.remove('open'));
+document.getElementById('menu').addEventListener('click', e => { if (e.target.id === 'menu') e.target.classList.remove('open'); });
+document.getElementById('menuList').addEventListener('click', e => {
+  const b = e.target.closest('.menu-item');
+  if (b) { document.getElementById('menu').classList.remove('open'); go(+b.dataset.i); }
+});
+document.getElementById('langBtn').addEventListener('click', () => {
+  LANG.cur = LANG.cur === 'en' ? 'id' : 'en';
+  applyShell(); rerender();
+});
+document.addEventListener('keydown', e => {
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea') return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(S.cur + 1); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(S.cur - 1); }
+  if (e.key === 'Home') { e.preventDefault(); go(0); }
+  if (e.key === 'End') { e.preventDefault(); go(SLIDES.length - 1); }
+  if (e.key === 'Escape') document.getElementById('menu').classList.remove('open');
+});
+let touchX = null, touchY = null;
+deck.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, { passive: true });
+deck.addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(S.cur + (dx < 0 ? 1 : -1));
+  touchX = null;
+}, { passive: true });
+
+applyShell();
+recomputeScore();
+rerender();
+</script>
+</body></html>
